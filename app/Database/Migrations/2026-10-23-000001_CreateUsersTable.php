@@ -23,7 +23,7 @@ class CreateUsersTable extends Migration
                 'type'       => 'VARCHAR',
                 'constraint' => 150,
             ],
-            'phone' => [
+            'number' => [
                 'type'       => 'VARCHAR',
                 'constraint' => 20,
                 'null'       => true,
@@ -32,11 +32,12 @@ class CreateUsersTable extends Migration
                 'type'       => 'VARCHAR',
                 'constraint' => 255,
             ],
-            'created_at' => [
-                'type' => 'DATETIME',
-                'null' => true,
+            'status' => [
+                'type'       => 'TINYINT',
+                'constraint' => 1,
+                'default'    => 1,
             ],
-            'updated_at' => [
+            'created_at' => [
                 'type' => 'DATETIME',
                 'null' => true,
             ],
