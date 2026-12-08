@@ -28,10 +28,16 @@
             <div class="home-auth-actions">
                 <?php if (!empty($authUser)) { ?>
                     <span class="home-user-name">Hi, <?= esc($authUser['name']) ?></span>
-                    <form action="<?= site_url('logout') ?>" method="post">
-                        <?= csrf_field() ?>
-                        <button class="home-auth-button home-auth-logout" type="submit">Log out</button>
-                    </form>
+                    <details class="home-admin-menu">
+                        <summary class="home-auth-button home-auth-admin">Admin <span aria-hidden="true">⌄</span></summary>
+                        <div class="home-admin-dropdown">
+                            <a href="<?= site_url('cms') ?>">Menu Maker</a>
+                            <form action="<?= site_url('logout') ?>" method="post">
+                                <?= csrf_field() ?>
+                                <button type="submit">Log out</button>
+                            </form>
+                        </div>
+                    </details>
                 <?php } else { ?>
                     <button class="home-auth-button home-auth-login" type="button" data-open-auth="login">Log in</button>
                     <button class="home-auth-button home-auth-register" type="button" data-open-auth="register">Register</button>

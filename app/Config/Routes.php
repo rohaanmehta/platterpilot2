@@ -12,6 +12,16 @@ $routes->get('/', 'Home::test');
 $routes->post('register', 'Auth::register', ['filter' => 'csrf']);
 $routes->post('login', 'Auth::login', ['filter' => 'csrf']);
 $routes->post('logout', 'Auth::logout', ['filter' => 'csrf']);
+$routes->get('cms', 'Cms::dashboard');
+$routes->get('cms/profile', 'Cms::profile');
+$routes->get('cms/menu-settings', 'Cms::menuSettings');
+$routes->post('cms/menu-settings/save', 'Cms::saveMenuSettings', ['filter' => 'csrf']);
+$routes->get('cms/products', 'Cms::products');
+$routes->post('cms/products/save', 'Cms::saveProduct', ['filter' => 'csrf']);
+$routes->post('cms/products/delete/(:num)', 'Cms::deleteProduct/$1', ['filter' => 'csrf']);
+$routes->get('cms/categories', 'Cms::categories');
+$routes->post('cms/categories/save', 'Cms::saveCategory', ['filter' => 'csrf']);
+$routes->post('cms/categories/delete/(:num)', 'Cms::deleteCategory/$1', ['filter' => 'csrf']);
 $routes->get('/(:any)', 'Home::index/$1');
 
 // $routes->get('(:num)',  'Home::index/$1');
