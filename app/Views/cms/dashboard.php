@@ -14,7 +14,7 @@ $activePage = 'dashboard';
 </section>
 
 <?php if ($counts['menus'] === 0) { ?>
-    <section class="cms-empty-state"><span class="cms-empty-icon" aria-hidden="true">▤</span><h2>No menu is linked to this account</h2><p>Your menu and its products will appear here once a menu is assigned to your account.</p></section>
+    <section class="cms-empty-state"><span class="cms-empty-icon" aria-hidden="true">▤</span><h2>No menu is linked to this account</h2><p>Your menu and its products will appear here once a menu is assigned to your account.</p><a class="cms-button cms-empty-cta" href="<?= site_url('cms/menu-settings') ?>">Create your menu</a></section>
 <?php } else { ?>
     <section class="cms-section-heading"><div><p class="cms-eyebrow">QUICK ACCESS</p><h2>Manage your menu</h2></div></section>
     <div class="cms-quick-links">

@@ -300,3 +300,1111 @@ DEBUG - 2026-12-08 08:32:48 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2026-12-08 08:32:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-08 08:32:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2026-12-08 08:33:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:37:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:37:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:37:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:39:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:41:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:41:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:42:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:42:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:42:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:42:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:42:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:42:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 08:43:16 --> CSRF token verified.
+DEBUG - 2026-12-08 08:43:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:43:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:43:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:44:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:45:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:45:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:47:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:47:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 08:47:32 --> CSRF token verified.
+DEBUG - 2026-12-08 08:47:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:47:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 08:48:30 --> CSRF token verified.
+DEBUG - 2026-12-08 08:48:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:48:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-08 08:48:36 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: public/uploads/menu-logos/20a5762624b7216e63834269bc0fc649.png]
+in APPPATH\Views\welcome_message.php on line 34.
+ 1 APPPATH\Views\welcome_message.php(34): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\wamp64\\www\\platterpilot\\app\\Views\\welcome_message.php', 34)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\platterpilot\\app\\Views\\welcome_message.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('welcome_message', [], true)
+ 5 APPPATH\Controllers\Home.php(63): view('welcome_message', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index('public', 'uploads', 'menu-logos', '20a5762624b7216e63834269bc0fc649.png')
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 08:50:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:51:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 08:51:14 --> CSRF token verified.
+DEBUG - 2026-12-08 08:51:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:51:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 08:51:43 --> CSRF token verified.
+DEBUG - 2026-12-08 08:51:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:51:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:52:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:52:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:53:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:53:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:53:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:53:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:55:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:55:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:55:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:55:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:56:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:56:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:56:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 08:56:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:01:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 09:02:00 --> CSRF token verified.
+DEBUG - 2026-12-08 09:02:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:02:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:02:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:03:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:03:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:03:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 09:03:45 --> CSRF token verified.
+DEBUG - 2026-12-08 09:03:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:03:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:04:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:04:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:04:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:05:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:05:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:09:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:09:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:10:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:11:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:11:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:26:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:26:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:26:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:26:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:27:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:31:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:32:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 10:32:42 --> CSRF token verified.
+DEBUG - 2026-12-08 10:32:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:32:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:32:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:33:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:33:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:33:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:33:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:33:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:34:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 10:34:23 --> CSRF token verified.
+DEBUG - 2026-12-08 10:34:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:34:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:35:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:37:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:37:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:37:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:37:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:37:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:38:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:38:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:38:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:38:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:38:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:40:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:40:15 --> Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:15 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+[Method: GET, Route: cms/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:15 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:15 --> [Caused by] mysqli_sql_exception: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:40:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:40:21 --> Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:21 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+[Method: GET, Route: cms/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:21 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:21 --> [Caused by] mysqli_sql_exception: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:40:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:40:24 --> Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:24 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+[Method: GET, Route: cms/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:24 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:24 --> [Caused by] mysqli_sql_exception: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(169): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:40:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:40:54 --> Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:54 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+[Method: GET, Route: cms/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:54 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:54 --> [Caused by] mysqli_sql_exception: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:40:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:40:55 --> Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:55 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+[Method: GET, Route: cms/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:55 --> [Caused by] mysqli_sql_exception: Unknown column 'p.bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN (\'3\')
+ORDER BY `p`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `p`.`id`, `p`.`menu_id`, `p`.`category_id`, `p`.`product_name`, `p`.`product_image`, `p`.`product_description`, `p`.`product_price`, `p`.`is_nonveg`, `p`.`best_seller`, `p`.`bestseller_active`, `p`.`is_visible`, `c`.`menu_categories` AS `category_name`, `m`.`menu_name`
+FROM `products` `p`
+LEFT JOIN `categories` `c` ON `c`.`id` = `p`.`category_id`
+JOIN `menus` `m` ON `m`.`id` = `p`.`menu_id`
+WHERE `p`.`menu_id` IN :p.menu_id:
+ORDER BY `p`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(230): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->products()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:40:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:40:57 --> Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:57 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+[Method: GET, Route: cms/menu-settings]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:57 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:57 --> [Caused by] mysqli_sql_exception: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:40:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:40:59 --> Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:59 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+[Method: GET, Route: cms/menu-settings]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:59 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:40:59 --> [Caused by] mysqli_sql_exception: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:41:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:41:14 --> Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:41:14 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+[Method: GET, Route: cms/menu-settings]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:41:14 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:41:14 --> [Caused by] mysqli_sql_exception: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:41:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:41:15 --> Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:41:15 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+[Method: GET, Route: cms/menu-settings]
+in SYSTEMPATH\Database\BaseConnection.php on line 860.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 2 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 4 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 5 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:41:15 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 304.
+ 1 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 4 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 6 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 7 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:41:15 --> [Caused by] mysqli_sql_exception: Unknown column 'bestseller_active' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 294.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(294): mysqli->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(905): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(822): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = \'3\'
+ORDER BY `product_name` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `product_name`, `bestseller_active`
+FROM `products`
+WHERE `menu_id` = :menu_id:
+ORDER BY `product_name` ASC', [...], false)
+ 5 APPPATH\Controllers\Cms.php(55): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Cms->menuSettings()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cms))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:42:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 10:42:47 --> CSRF token verified.
+DEBUG - 2026-12-08 10:42:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:42:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:43:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:43:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:43:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:43:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:43:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:45:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:56:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 10:57:09 --> CSRF token verified.
+DEBUG - 2026-12-08 10:57:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:57:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:03:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:03:41 --> CSRF token verified.
+DEBUG - 2026-12-08 11:03:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:03:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-08 11:11:54 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: a]
+in APPPATH\Views\welcome_message.php on line 34.
+ 1 APPPATH\Views\welcome_message.php(34): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\wamp64\\www\\platterpilot\\app\\Views\\welcome_message.php', 34)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\platterpilot\\app\\Views\\welcome_message.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('welcome_message', [], true)
+ 5 APPPATH\Controllers\Home.php(69): view('welcome_message', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index('a')
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-12-08 11:12:21 --> CSRF token verified.
+DEBUG - 2026-12-08 11:12:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:12:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:30:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:30:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:30:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:30:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:30:57 --> CSRF token verified.
+DEBUG - 2026-12-08 11:30:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:30:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:31:28 --> CSRF token verified.
+DEBUG - 2026-12-08 11:31:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:31:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:31:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:32:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-12-08 11:32:40 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: 2]
+in APPPATH\Views\welcome_message.php on line 34.
+ 1 APPPATH\Views\welcome_message.php(34): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\wamp64\\www\\platterpilot\\app\\Views\\welcome_message.php', 34)
+ 2 SYSTEMPATH\View\View.php(240): include('C:\\wamp64\\www\\platterpilot\\app\\Views\\welcome_message.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('welcome_message', [], true)
+ 5 APPPATH\Controllers\Home.php(69): view('welcome_message', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index('2')
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 11:32:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:37:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:37:59 --> CSRF token verified.
+DEBUG - 2026-12-08 11:37:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:37:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:38:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:51:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:52:22 --> CSRF token verified.
+DEBUG - 2026-12-08 11:52:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:52:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:52:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:52:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:52:35 --> CSRF token verified.
+DEBUG - 2026-12-08 11:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:52:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:52:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:52:54 --> CSRF token verified.
+DEBUG - 2026-12-08 11:52:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:52:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:53:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:53:58 --> CSRF token verified.
+DEBUG - 2026-12-08 11:53:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:53:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:55:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:56:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:56:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:56:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:56:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:56:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:56:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:57:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:57:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-12-08 11:57:25 --> CSRF token verified.
+DEBUG - 2026-12-08 11:57:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:57:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:57:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 12:16:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

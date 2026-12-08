@@ -100,14 +100,23 @@ body.cms-page {
 .cms-form-grid input:focus, .cms-form-grid select:focus, .cms-form-grid textarea:focus { border-color: #6a9b82; box-shadow: 0 0 0 3px rgba(63, 130, 93, .12); }
 .cms-form-wide { grid-column: 1 / -1; }
 .cms-category-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; align-items: end; }
+.cms-product-option-section { min-width: 0; margin: 3px 0 0; padding: 14px; border: 1px solid var(--cms-line); border-radius: 5px; }
+.cms-product-option-section legend { padding: 0 5px; color: var(--cms-green); font-size: 10px; font-weight: 800; }
+.cms-product-option-section label { display: flex; max-width: 320px; flex-direction: column; gap: 7px; color: #4a5751; font-size: 10px; font-weight: 800; }
+.cms-bestseller-settings select { min-width: 92px; min-height: 34px; padding: 6px 8px; border: 1px solid #dce3de; border-radius: 4px; color: var(--cms-ink); background: #fff; font: inherit; font-size: 10px; }
+.cms-bestseller-settings .cms-form-actions { margin-top: 14px; }
+.cms-banner-preview { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; color: var(--cms-muted); font-size: 10px; font-weight: 700; }
+.cms-banner-preview img { width: min(100%, 560px); aspect-ratio: 16 / 5; border: 1px solid var(--cms-line); border-radius: 5px; background: #f8faf8; object-fit: cover; }
 .cms-check-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; grid-column: 1 / -1; }
 .cms-checkbox { display: inline-flex; align-items: center; gap: 7px; color: #53615a; font-size: 10px; font-weight: 600; }
 .cms-checkbox input { width: 14px; height: 14px; margin: 0; accent-color: var(--cms-green); }
 .cms-form-actions { display: flex; justify-content: flex-end; grid-column: 1 / -1; }
 .cms-category-form .cms-form-actions { grid-column: auto; }
-.cms-button { min-height: 39px; padding: 0 16px; border: 1px solid transparent; border-radius: 4px; font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
+.cms-button { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid transparent; border-radius: 4px; font: inherit; font-size: 10px; font-weight: 800; text-decoration: none; cursor: pointer; }
 .cms-button-primary { color: #fff; background: var(--cms-green); }
 .cms-button-primary:hover { background: var(--cms-green-dark); }
+.cms-empty-cta { border-color: var(--cms-ink); color: var(--cms-ink); background: #fff; }
+.cms-empty-cta:hover { color: #111; background: #f3f5f3; }
 .cms-table-panel { overflow: hidden; }
 .cms-table-panel > .cms-panel-heading { margin: 0; padding: 19px 21px; }
 .cms-table-scroll { width: 100%; overflow-x: auto; }
@@ -139,6 +148,14 @@ body.cms-page {
 .cms-menu-picker select { min-width: 220px; min-height: 38px; padding: 8px 10px; border: 1px solid #dce3de; border-radius: 4px; color: var(--cms-ink); background: #fff; font: inherit; font-size: 11px; }
 .cms-settings-form { grid-template-columns: minmax(0, 1fr) minmax(180px, .7fr); }
 .cms-settings-hint { align-self: center; margin: 0; color: var(--cms-muted); font-size: 10px; line-height: 1.5; }
+.cms-logo-preview { display: flex; align-items: center; gap: 12px; color: var(--cms-muted); font-size: 10px; font-weight: 700; }
+.cms-logo-preview img { width: 84px; height: 84px; padding: 5px; border: 1px solid var(--cms-line); border-radius: 5px; background: #fff; object-fit: contain; }
+.cms-settings-form input[type="file"] { min-height: auto; padding: 8px; }
+.cms-settings-form label small { color: var(--cms-muted); font-size: 9px; font-weight: 500; }
+.cms-product-image-preview { display: flex; align-items: center; gap: 12px; color: var(--cms-muted); font-size: 10px; font-weight: 700; }
+.cms-product-image-preview img { width: 84px; height: 84px; padding: 5px; border: 1px solid var(--cms-line); border-radius: 5px; background: #fff; object-fit: cover; }
+.cms-form-grid input[type="file"] { min-height: auto; padding: 8px; }
+.cms-form-grid label small { color: var(--cms-muted); font-size: 9px; font-weight: 500; }
 
 @media (max-width: 820px) {
     .cms-sidebar { position: static; width: 100%; padding: 13px 18px 10px; }

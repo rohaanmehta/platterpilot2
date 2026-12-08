@@ -7,6 +7,8 @@ class Home extends BaseController
     public function index($id = null)
     {
         $menu = null;
+        $bestsellers = [];
+        $categories = [];
 
         if ($id !== null) {
             $menu = db_connect()
@@ -15,13 +17,15 @@ class Home extends BaseController
                 ->get()
                 ->getRowArray();
 
-            $bestsellers = db_connect()
-                ->table('products')
-                ->where('menu_id', $id)
-                ->where('is_visible', 1)
-                ->where('best_seller', 1)
-                ->get()
-                ->getResultArray();
+            if ($menu !== null && (int) ($menu['bestseller_active'] ?? 0) === 1) {
+                $bestsellers = db_connect()
+                    ->table('products')
+                    ->where('menu_id', $id)
+                    ->where('is_visible', 1)
+                    ->where('best_seller', 1)
+                    ->get()
+                    ->getResultArray();
+            }
 
             $categories = [];
 
@@ -29,6 +33,8 @@ class Home extends BaseController
                 ->table('categories c')
                 ->select('c.id AS category_id, c.menu_categories AS category_name, p.id AS product_id, p.product_name AS product_name, p.product_price AS product_price, p.is_nonveg AS is_nonveg, p.product_description AS product_description')
                 ->join('products p', 'p.category_id = c.id', 'left')
+                ->where('c.menu_id', $id)
+                ->where('c.category_visibility', 1)
                 ->orderBy('c.id', 'ASC')
                 ->get()
                 ->getResultArray();

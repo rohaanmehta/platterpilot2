@@ -45,9 +45,11 @@ class Cms extends BaseController
         }
 
         $menus = $this->ownedMenus();
+        $selectedMenu = $menus[0] ?? null;
+
         return $this->render('menu-settings', [
             'menus' => $menus,
-            'selectedMenu' => $menus[0] ?? null,
+            'selectedMenu' => $selectedMenu,
         ]);
     }
 
@@ -60,8 +62,8 @@ class Cms extends BaseController
         $menuId = filter_var($this->request->getPost('menu_id'), FILTER_VALIDATE_INT);
         $menuName = $this->postString('menu_name');
         $tagLine = $this->postString('tag_line');
-        $menuLogo = $this->postString('menu_logo');
         $menuCurrency = $this->postString('menu_currency');
+        $isPureVeg = $this->request->getPost('is_pure_veg');
         $user = session()->get('auth_user');
         $existingMenu = $this->ownedMenus()[0] ?? null;
 
@@ -72,12 +74,52 @@ class Cms extends BaseController
             return $this->backWithMessage('This account can manage only its own menu.', 'error', 'cms/menu-settings');
         }
 
-        if ($menuName === '' || mb_strlen($menuName, 'UTF-8') > 100 || mb_strlen($tagLine, 'UTF-8') > 255 || mb_strlen($menuLogo, 'UTF-8') > 255) {
-            return $this->backWithMessage('Enter a menu name up to 100 characters, a tagline up to 255 characters, and a logo path up to 255 characters.', 'error', 'cms/menu-settings');
+        if ($menuName === '' || mb_strlen($menuName, 'UTF-8') > 100 || mb_strlen($tagLine, 'UTF-8') > 255) {
+            return $this->backWithMessage('Enter a menu name up to 100 characters and a tagline up to 255 characters.', 'error', 'cms/menu-settings');
         }
 
         if ($menuCurrency !== 'INR') {
             return $this->backWithMessage('INR is the only available currency.', 'error', 'cms/menu-settings');
+        }
+
+        if (!in_array($isPureVeg, ['0', '1'], true)) {
+            return $this->backWithMessage('Choose whether this menu is pure vegetarian.', 'error', 'cms/menu-settings');
+        }
+
+        $menuLogo = $existingMenu['menu_logo'] ?? '';
+        $logoFile = $this->request->getFile('menu_logo_file');
+        $uploadedNewLogo = false;
+
+        if ($logoFile !== null && $logoFile->getError() !== UPLOAD_ERR_NO_FILE) {
+            $allowedMimeTypes = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+            ];
+            $mimeType = $logoFile->getMimeType();
+
+            if (!$logoFile->isValid() || $logoFile->hasMoved() || !isset($allowedMimeTypes[$mimeType]) || $logoFile->getSize() > 2 * 1024 * 1024) {
+                return $this->backWithMessage('Choose a valid JPEG, PNG, or WebP image up to 2 MB.', 'error', 'cms/menu-settings');
+            }
+
+            $uploadDirectory = FCPATH . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'menu-logos';
+            if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+                return $this->backWithMessage('The logo upload directory could not be created.', 'error', 'cms/menu-settings');
+            }
+
+            $imageBaseName = pathinfo($logoFile->getName(), PATHINFO_FILENAME);
+            $imageBaseName = trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '-', $imageBaseName), '-_');
+            $imageBaseName = $imageBaseName !== '' ? $imageBaseName : 'menu-logo';
+            $fileName = $imageBaseName . date('YmdHisv') . '-' . bin2hex(random_bytes(8)) . '.' . $allowedMimeTypes[$mimeType];
+            try {
+                $logoFile->move($uploadDirectory, $fileName);
+            } catch (\Throwable $exception) {
+                log_message('error', 'Menu logo upload failed: {message}', ['message' => $exception->getMessage()]);
+                return $this->backWithMessage('The logo could not be uploaded. Please try again.', 'error', 'cms/menu-settings');
+            }
+
+            $menuLogo = 'public/uploads/menu-logos/' . $fileName;
+            $uploadedNewLogo = true;
         }
 
         $values = [
@@ -85,6 +127,7 @@ class Cms extends BaseController
             'tag_line' => $tagLine,
             'menu_logo' => $menuLogo,
             'menu_currency' => $menuCurrency,
+            'is_pure_veg' => (int) $isPureVeg,
             'updated_at' => date('Y-m-d H:i:s'),
         ];
         $db = db_connect();
@@ -97,12 +140,125 @@ class Cms extends BaseController
         } else {
             $values += [
                 'userid' => $user['id'],
+                'bestseller_active' => 0,
+                'banner_active' => 0,
+                'banner_desc_1' => null,
+                'banner_desc_2' => null,
+                'banner_desc_3' => null,
+                'banner_desc_4' => null,
+                'banner_img' => null,
                 'created_at' => date('Y-m-d H:i:s'),
             ];
             $db->table('menus')->insert($values);
         }
 
+        if ($uploadedNewLogo && !empty($existingMenu['menu_logo']) && str_starts_with($existingMenu['menu_logo'], 'public/uploads/menu-logos/')) {
+            $oldLogoPath = FCPATH . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'menu-logos' . DIRECTORY_SEPARATOR . basename($existingMenu['menu_logo']);
+            if (is_file($oldLogoPath)) {
+                unlink($oldLogoPath);
+            }
+        }
+
         return $this->backWithMessage('Menu settings saved.', 'success', 'cms/menu-settings');
+    }
+
+    public function saveBestsellerSettings()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menu = $this->ownedMenus()[0] ?? null;
+        $active = $this->request->getPost('bestseller_active');
+        if ($menu === null || !in_array($active, ['0', '1'], true)) {
+            return $this->backWithMessage('Choose whether the Best Seller section is visible.', 'error', 'cms/menu-settings');
+        }
+
+        db_connect()->table('menus')
+            ->where('id', $menu['id'])
+            ->where('userid', session()->get('auth_user')['id'])
+            ->update([
+                'bestseller_active' => (int) $active,
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+
+        return $this->backWithMessage('Best Seller visibility saved.', 'success', 'cms/menu-settings');
+    }
+
+    public function saveBannerSettings()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menu = $this->ownedMenus()[0] ?? null;
+        $bannerActive = $this->request->getPost('banner_active');
+        if ($menu === null || !in_array($bannerActive, ['0', '1'], true)) {
+            return $this->backWithMessage('Choose whether the banner is visible.', 'error', 'cms/menu-settings');
+        }
+
+        $bannerDescriptions = [];
+        for ($index = 1; $index <= 4; $index++) {
+            $description = $this->postString('banner_desc_' . $index);
+            if (strlen($description) > 60000) {
+                return $this->backWithMessage('Each banner description must be shorter than 60,000 bytes.', 'error', 'cms/menu-settings');
+            }
+            $bannerDescriptions['banner_desc_' . $index] = $description === '' ? null : $description;
+        }
+
+        $bannerImage = $menu['banner_img'] ?? null;
+        $bannerImageFile = $this->request->getFile('banner_image_file');
+        $uploadedNewBanner = false;
+        if ($bannerImageFile !== null && $bannerImageFile->getError() !== UPLOAD_ERR_NO_FILE) {
+            $allowedMimeTypes = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+            ];
+            $mimeType = $bannerImageFile->getMimeType();
+
+            if (!$bannerImageFile->isValid() || $bannerImageFile->hasMoved() || !isset($allowedMimeTypes[$mimeType]) || $bannerImageFile->getSize() > 5 * 1024 * 1024) {
+                return $this->backWithMessage('Choose a valid JPEG, PNG, or WebP banner image up to 5 MB.', 'error', 'cms/menu-settings');
+            }
+
+            $uploadDirectory = FCPATH . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'menu-banners';
+            if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+                return $this->backWithMessage('The banner upload directory could not be created.', 'error', 'cms/menu-settings');
+            }
+
+            $imageBaseName = pathinfo($bannerImageFile->getName(), PATHINFO_FILENAME);
+            $imageBaseName = trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '-', $imageBaseName), '-_');
+            $imageBaseName = $imageBaseName !== '' ? substr($imageBaseName, 0, 100) : 'menu-banner';
+            $fileName = $imageBaseName . date('YmdHisv') . '-' . bin2hex(random_bytes(8)) . '.' . $allowedMimeTypes[$mimeType];
+
+            try {
+                $bannerImageFile->move($uploadDirectory, $fileName);
+            } catch (\Throwable $exception) {
+                log_message('error', 'Menu banner upload failed: {message}', ['message' => $exception->getMessage()]);
+                return $this->backWithMessage('The banner image could not be uploaded. Please try again.', 'error', 'cms/menu-settings');
+            }
+
+            $bannerImage = 'public/uploads/menu-banners/' . $fileName;
+            $uploadedNewBanner = true;
+        }
+
+        db_connect()->table('menus')
+            ->where('id', $menu['id'])
+            ->where('userid', session()->get('auth_user')['id'])
+            ->update($bannerDescriptions + [
+                'banner_active' => (int) $bannerActive,
+                'banner_img' => $bannerImage,
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+
+        if ($uploadedNewBanner && !empty($menu['banner_img']) && str_starts_with($menu['banner_img'], 'public/uploads/menu-banners/')) {
+            $oldBannerPath = FCPATH . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'menu-banners' . DIRECTORY_SEPARATOR . basename($menu['banner_img']);
+            if (is_file($oldBannerPath)) {
+                unlink($oldBannerPath);
+            }
+        }
+
+        return $this->backWithMessage('Banner settings saved.', 'success', 'cms/menu-settings');
     }
 
     public function products()
@@ -119,7 +275,7 @@ class Cms extends BaseController
 
         if ($menuIds !== []) {
             $products = db_connect()->table('products p')
-                ->select('p.id, p.menu_id, p.category_id, p.product_name, p.product_description, p.product_price, p.is_nonveg, p.best_seller, p.is_visible, c.menu_categories AS category_name, m.menu_name')
+                ->select('p.id, p.menu_id, p.category_id, p.product_name, p.product_image, p.product_description, p.product_price, p.is_nonveg, p.best_seller, p.is_visible, c.menu_categories AS category_name, m.menu_name')
                 ->join('categories c', 'c.id = p.category_id', 'left')
                 ->join('menus m', 'm.id = p.menu_id')
                 ->whereIn('p.menu_id', $menuIds)
@@ -162,45 +318,106 @@ class Cms extends BaseController
         $name = $this->postString('product_name');
         $description = $this->postString('product_description');
         $price = $this->postString('product_price');
-        $menuId = filter_var($this->request->getPost('menu_id'), FILTER_VALIDATE_INT);
+        $menuIds = array_column($this->ownedMenus(), 'id');
+        $menuId = isset($menuIds[0]) ? (int) $menuIds[0] : null;
         $categoryId = filter_var($this->request->getPost('category_id'), FILTER_VALIDATE_INT);
         $editId = filter_var($this->request->getPost('id'), FILTER_VALIDATE_INT);
+        $visibility = $this->request->getPost('is_visible');
+        $mealType = $this->request->getPost('meal_type');
 
-        if ($name === '' || mb_strlen($name, 'UTF-8') > 150 || !is_numeric($price) || (float) $price < 0) {
-            return $this->backWithMessage('Enter a product name and a valid non-negative price.', 'error', 'cms/products');
+        if (
+            $name === ''
+            || mb_strlen($name, 'UTF-8') > 150
+            || !is_numeric($price)
+            || (float) $price < 0
+            || !in_array($visibility, ['0', '1'], true)
+            || !in_array($mealType, ['0', '1', '2'], true)
+        ) {
+            return $this->backWithMessage('Enter a product name, valid price, visibility, and meal type.', 'error', 'cms/products');
         }
 
-        $menu = $this->ownedMenu($menuId);
-        $category = $categoryId !== false && $categoryId !== null
+        $menu = $menuId !== null ? $this->ownedMenu($menuId) : null;
+        $category = $menuId !== null && $categoryId !== false && $categoryId !== null
             ? $db->table('categories')->where('id', $categoryId)->where('menu_id', $menuId)->get()->getRowArray()
             : null;
 
         if ($menu === null || $category === null) {
-            return $this->backWithMessage('Choose a menu and category that belong to your account.', 'error', 'cms/products');
+            return $this->backWithMessage('Your menu must have a valid category before you can save a product.', 'error', 'cms/products');
+        }
+
+        $existingProduct = null;
+        if ($editId !== false && $editId !== null) {
+            $existingProduct = $db->table('products')
+                ->where('id', $editId)
+                ->whereIn('menu_id', $menuIds)
+                ->get()
+                ->getRowArray();
+            if ($existingProduct === null) {
+                return $this->backWithMessage('That product could not be found.', 'error', 'cms/products');
+            }
+        }
+
+        $productImage = $existingProduct['product_image'] ?? '';
+        $uploadedNewImage = false;
+        $imageFile = $this->request->getFile('product_image_file');
+        if ($imageFile !== null && $imageFile->getError() !== UPLOAD_ERR_NO_FILE) {
+            $allowedMimeTypes = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+            ];
+            $mimeType = $imageFile->getMimeType();
+
+            if (!$imageFile->isValid() || $imageFile->hasMoved() || !isset($allowedMimeTypes[$mimeType]) || $imageFile->getSize() > 2 * 1024 * 1024) {
+                return $this->backWithMessage('Choose a valid JPEG, PNG, or WebP image up to 2 MB.', 'error', 'cms/products');
+            }
+
+            $uploadDirectory = FCPATH . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'product-images';
+            if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+                return $this->backWithMessage('The product image upload directory could not be created.', 'error', 'cms/products');
+            }
+
+            $imageBaseName = pathinfo($imageFile->getName(), PATHINFO_FILENAME);
+            $imageBaseName = trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '-', $imageBaseName), '-_');
+            $imageBaseName = $imageBaseName !== '' ? substr($imageBaseName, 0, 100) : 'product-image';
+            $fileName = $imageBaseName . date('YmdHisv') . '-' . bin2hex(random_bytes(8)) . '.' . $allowedMimeTypes[$mimeType];
+
+            try {
+                $imageFile->move($uploadDirectory, $fileName);
+            } catch (\Throwable $exception) {
+                log_message('error', 'Product image upload failed: {message}', ['message' => $exception->getMessage()]);
+                return $this->backWithMessage('The product image could not be uploaded. Please try again.', 'error', 'cms/products');
+            }
+
+            $productImage = 'public/uploads/product-images/' . $fileName;
+            $uploadedNewImage = true;
         }
 
         $values = [
             'menu_id' => $menuId,
             'category_id' => $categoryId,
             'product_name' => $name,
+            'product_image' => $productImage,
             'product_description' => $description,
             'product_price' => $price,
-            'is_nonveg' => $this->request->getPost('is_nonveg') === '1' ? 1 : 0,
+            'is_nonveg' => (int) $mealType,
             'best_seller' => $this->request->getPost('best_seller') === '1' ? 1 : 0,
-            'is_visible' => $this->request->getPost('is_visible') === '1' ? 1 : 0,
+            'is_visible' => (int) $visibility,
         ];
 
         if ($editId !== false && $editId !== null) {
-            $ownedProduct = $db->table('products')->where('id', $editId)->whereIn('menu_id', array_column($this->ownedMenus(), 'id'))->countAllResults();
-            if ($ownedProduct === 0) {
-                return $this->backWithMessage('That product could not be found.', 'error', 'cms/products');
+            $db->table('products')->where('id', $editId)->update($values);
+
+            if ($uploadedNewImage && !empty($existingProduct['product_image']) && str_starts_with($existingProduct['product_image'], 'public/uploads/product-images/')) {
+                $oldImagePath = FCPATH . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'product-images' . DIRECTORY_SEPARATOR . basename($existingProduct['product_image']);
+                if (is_file($oldImagePath)) {
+                    unlink($oldImagePath);
+                }
             }
 
-            $db->table('products')->where('id', $editId)->update($values);
             return $this->backWithMessage('Product updated.', 'success', 'cms/products');
         }
 
-        $values['product_image'] = '';
         $values['created_at'] = date('Y-m-d H:i:s');
         $db->table('products')->insert($values);
 
@@ -237,11 +454,11 @@ class Cms extends BaseController
 
         if ($menuIds !== []) {
             $categories = db_connect()->table('categories c')
-                ->select('c.id, c.menu_id, c.menu_categories, c.created_at, m.menu_name, COUNT(p.id) AS product_count')
+                ->select('c.id, c.menu_id, c.menu_categories, c.category_visibility, c.created_at, m.menu_name, COUNT(p.id) AS product_count')
                 ->join('menus m', 'm.id = c.menu_id')
                 ->join('products p', 'p.category_id = c.id', 'left')
                 ->whereIn('c.menu_id', $menuIds)
-                ->groupBy('c.id, c.menu_id, c.menu_categories, c.created_at, m.menu_name')
+                ->groupBy('c.id, c.menu_id, c.menu_categories, c.category_visibility, c.created_at, m.menu_name')
                 ->orderBy('c.menu_id', 'ASC')
                 ->orderBy('c.id', 'ASC')
                 ->get()
@@ -271,14 +488,21 @@ class Cms extends BaseController
         }
 
         $name = $this->postString('menu_categories');
-        $menuId = filter_var($this->request->getPost('menu_id'), FILTER_VALIDATE_INT);
+        $menus = $this->ownedMenus();
+        $menuId = isset($menus[0]) ? (int) $menus[0]['id'] : null;
+        $visibility = $this->request->getPost('category_visibility');
         $editId = filter_var($this->request->getPost('id'), FILTER_VALIDATE_INT);
 
-        if ($name === '' || mb_strlen($name, 'UTF-8') > 100 || $this->ownedMenu($menuId) === null) {
-            return $this->backWithMessage('Enter a category name and choose one of your menus.', 'error', 'cms/categories');
+        if ($name === '' || mb_strlen($name, 'UTF-8') > 100 || $menuId === null || !in_array($visibility, ['0', '1'], true)) {
+            return $this->backWithMessage('Enter a category name and choose whether it is visible.', 'error', 'cms/categories');
         }
 
-        $values = ['menu_id' => $menuId, 'menu_categories' => $name, 'updated_at' => date('Y-m-d H:i:s')];
+        $values = [
+            'menu_id' => $menuId,
+            'menu_categories' => $name,
+            'category_visibility' => (int) $visibility,
+            'updated_at' => date('Y-m-d H:i:s'),
+        ];
         $db = db_connect();
 
         if ($editId !== false && $editId !== null) {
@@ -352,7 +576,7 @@ class Cms extends BaseController
         }
 
         return db_connect()->table('menus')
-            ->select('id, menu_name, tag_line, menu_logo')
+            ->select('id, menu_name, tag_line, menu_logo, menu_currency, is_pure_veg, bestseller_active, banner_active, banner_desc_1, banner_desc_2, banner_desc_3, banner_desc_4, banner_img')
             ->where('userid', $user['id'])
             ->orderBy('id', 'ASC')
             ->get()
@@ -389,6 +613,8 @@ class Cms extends BaseController
         $data['pageTitle'] = $pageTitles[$page] ?? 'Admin';
         $data['activePage'] = $page;
         $data['authUser'] = session()->get('auth_user');
+        $menus = $this->ownedMenus();
+        $data['publicMenuUrl'] = isset($menus[0]) ? site_url((string) $menus[0]['id']) : null;
         $data['notice'] = session()->getFlashdata('cms_notice');
         $data['noticeType'] = session()->getFlashdata('cms_notice_type');
         $data['content'] = view('cms/' . $page, $data);

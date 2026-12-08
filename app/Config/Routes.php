@@ -16,6 +16,8 @@ $routes->get('cms', 'Cms::dashboard');
 $routes->get('cms/profile', 'Cms::profile');
 $routes->get('cms/menu-settings', 'Cms::menuSettings');
 $routes->post('cms/menu-settings/save', 'Cms::saveMenuSettings', ['filter' => 'csrf']);
+$routes->post('cms/menu-settings/bestsellers', 'Cms::saveBestsellerSettings', ['filter' => 'csrf']);
+$routes->post('cms/menu-settings/banner', 'Cms::saveBannerSettings', ['filter' => 'csrf']);
 $routes->get('cms/products', 'Cms::products');
 $routes->post('cms/products/save', 'Cms::saveProduct', ['filter' => 'csrf']);
 $routes->post('cms/products/delete/(:num)', 'Cms::deleteProduct/$1', ['filter' => 'csrf']);

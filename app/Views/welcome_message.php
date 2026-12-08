@@ -1,3 +1,4 @@
+<?php $menu = $menu ?? []; ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -25,13 +26,24 @@
 </head>
 
 <body class="menu-page">
+    <?php
+    $isPureVegMenu = (int) ($menu['is_pure_veg'] ?? 0) === 1;
+    $menuLogo = trim((string) ($menu['menu_logo'] ?? ''));
+    $menuLogoUrl = $menuLogo === ''
+        ? ''
+        : (filter_var($menuLogo, FILTER_VALIDATE_URL) ? $menuLogo : base_url(ltrim($menuLogo, '/')));
+    ?>
 
     <!-- <//?php echo '<pre>';print_r($menu); exit;?> -->
 
     <header class="menu-header menu-shell">
         <a class="brand" href="<?= site_url('/') ?>" aria-label="PlatterPilot home">
-            <span class="brand-mark">P</span>
-            <span class="brand-name"><strong><?= $menu['menu_name']; ?></strong><span><?= $menu['tag_line']; ?></span></span>
+            <?php if ($menuLogoUrl !== '') { ?>
+                <img class="brand-logo" src="<?= esc($menuLogoUrl) ?>" alt="<?= esc($menu['menu_name'] ?? 'Menu logo') ?>">
+            <?php } else { ?>
+                <span class="brand-mark">P</span>
+            <?php } ?>
+            <span class="brand-name"><strong><?= esc($menu['menu_name'] ?? '') ?></strong><span><?= esc($menu['tag_line'] ?? '') ?></span></span>
         </a>
 
         <div class="header-actions">
@@ -43,11 +55,13 @@
                 <input id="dishSearch" type="search" placeholder="Find a dish">
             </label>
 
-            <div class="filter-toggle" aria-label="Diet filter">
-                <button type="button" class="active" data-filter="all">All</button>
-                <button type="button" data-filter="veg">Veg</button>
-                <button type="button" data-filter="nonveg">Non-veg</button>
-            </div>
+            <?php if (!$isPureVegMenu) { ?>
+                <div class="filter-toggle" aria-label="Diet filter">
+                    <button type="button" class="active" data-filter="all">All</button>
+                    <button type="button" data-filter="veg">Veg</button>
+                    <button type="button" data-filter="nonveg">Non-veg</button>
+                </div>
+            <?php } ?>
 
             <!-- <button class="cart-button" type="button" aria-label="Open cart" style="display:none">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -61,15 +75,26 @@
     </header>
 
     <main class="menu-shell">
-        <section class="hero-strip" aria-labelledby="menu-heading">
-            <div class="hero-copy">
-                <div class="eyebrow"><span class="eyebrow-dot"></span> Chef's selection</div>
-                <h1 id="menu-heading">Good food,<br><em>great mood.</em></h1>
-                <p>Discover comforting classics and fresh favourites, prepared with care and delivered at their best.</p>
-                <!-- <a class="hero-cta" href="#bestsellers">Explore the menu <span style="margin-left:8px">→</span></a> -->
-            </div>
-            <div class="hero-image" role="img" aria-label="A table filled with colourful dishes"></div>
-        </section>
+        <?php
+        $bannerImage = trim((string) ($menu['banner_img'] ?? ''));
+        $bannerImageUrl = '';
+        if ($bannerImage !== '') {
+            $bannerImageUrl = filter_var($bannerImage, FILTER_VALIDATE_URL)
+                ? $bannerImage
+                : base_url(ltrim($bannerImage, '/'));
+        }
+        ?>
+
+        <?php if ((int) ($menu['banner_active'] ?? 0) === 1) { ?>
+            <section class="hero-strip" aria-labelledby="menu-heading">
+                <div class="hero-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> <?= esc($menu['banner_desc_1'] ?? '') ?></div>
+                    <h1 id="menu-heading"><?= esc($menu['banner_desc_2'] ?? '') ?><br><em><?= esc($menu['banner_desc_3'] ?? '') ?></em></h1>
+                    <p><?= esc($menu['banner_desc_4'] ?? '') ?></p>
+                </div>
+                <div class="hero-image" role="img" aria-label="<?= esc($menu['menu_name'] ?? 'Menu banner') ?>" <?php if ($bannerImageUrl !== '') { ?>style="background-image: linear-gradient(90deg, #2d2924 0, rgba(45, 41, 36, .12) 38%), url('<?= esc($bannerImageUrl) ?>')"<?php } ?>></div>
+            </section>
+        <?php } ?>
 
         <section class="menu-section" id="bestsellers">
             <!-- <div class="category-row" aria-label="Menu categories">
@@ -97,11 +122,12 @@
                 <div class="food-grid bestseller-slider" id="all-menu">
 
                     <?php foreach ($bestsellers as $item) { ?>
-                        <article class="food-card" data-diet="<?= $item['is_nonveg'] == '1' ? 'nonveg' : 'veg' ?>" data-name="<?= esc(mb_strtolower($item['product_name'], 'UTF-8')) ?>" data-description="<?= esc($item['product_description'] ?? '') ?>">
+                        <?php $dietType = $isPureVegMenu ? 'veg' : ((int) $item['is_nonveg'] === 1 ? 'nonveg' : 'veg'); ?>
+                        <article class="food-card" data-diet="<?= $dietType ?>" data-name="<?= esc(mb_strtolower($item['product_name'], 'UTF-8')) ?>" data-description="<?= esc($item['product_description'] ?? '') ?>">
                             <div class="food-photo">
                                 <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="<?= esc($item['product_name']) ?>">
 
-                                <?php if ($item['is_nonveg'] == '1') { ?>
+                                <?php if ($dietType === 'nonveg') { ?>
                                     <span class="diet-badge nonveg" title="Non-vegetarian"></span>
                                 <?php } else { ?>
                                     <span class="diet-badge veg" title="Vegetarian"></span>
@@ -196,10 +222,11 @@
                                 $shortDescription = $descriptionIsLong
                                     ? mb_substr($description, 0, 50, 'UTF-8') . '...'
                                     : $description;
+                                $dietType = $isPureVegMenu ? 'veg' : ((int) $product['is_nonveg'] === 1 ? 'nonveg' : 'veg');
                             ?>
-                                <div class="accordion-item" data-diet="<?= $product['is_nonveg'] == '1' ? 'nonveg' : 'veg' ?>" data-price="<?= esc((string) ($product['product_price'] ?? '')) ?>" data-description="<?= esc($description) ?>">
+                                <div class="accordion-item" data-diet="<?= $dietType ?>" data-price="<?= esc((string) ($product['product_price'] ?? '')) ?>" data-description="<?= esc($description) ?>">
                                     <div>
-                                        <?php if ($product['is_nonveg'] == '1') { ?>
+                                        <?php if ($dietType === 'nonveg') { ?>
                                             <span class="diet-badge nonveg" title="Non-vegetarian"></span>
                                         <?php } else { ?>
                                             <span class="diet-badge veg" title="Vegetarian"></span>
@@ -438,15 +465,15 @@
 
         function updateProductAddButton() {
             productQuantity.textContent = selectedProductQuantity;
-            productAddButton.textContent = selectedProductPrice === null
-                ? 'Add item'
-                : `Add item - ${formatProductPrice(selectedProductPrice * selectedProductQuantity)}`;
+            productAddButton.textContent = selectedProductPrice === null ?
+                'Add item' :
+                `Add item - ${formatProductPrice(selectedProductPrice * selectedProductQuantity)}`;
         }
 
         document.addEventListener('click', event => {
             const showMoreButton = event.target.closest('.product-show-more');
-            const product = showMoreButton?.closest('.accordion-item[data-diet]')
-                || event.target.closest('.food-card, .accordion-item[data-diet]');
+            const product = showMoreButton?.closest('.accordion-item[data-diet]') ||
+                event.target.closest('.food-card, .accordion-item[data-diet]');
             if (!product || (event.target.closest('button') && !showMoreButton)) {
                 return;
             }
