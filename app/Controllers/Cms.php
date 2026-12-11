@@ -12,11 +12,52 @@ class Cms extends BaseController
 
         $menus = $this->ownedMenus();
         $menuIds = array_column($menus, 'id');
-        $counts = ['menus' => count($menus), 'categories' => 0, 'products' => 0];
+        $counts = [
+            'menus' => count($menus),
+            'categories' => 0,
+            'products' => 0,
+            'today_orders' => 0,
+            'today_amount' => 0,
+            'week_orders' => 0,
+            'week_amount' => 0,
+            'month_orders' => 0,
+            'month_amount' => 0,
+        ];
 
         if ($menuIds !== []) {
-            $counts['categories'] = db_connect()->table('categories')->whereIn('menu_id', $menuIds)->countAllResults();
-            $counts['products'] = db_connect()->table('products')->whereIn('menu_id', $menuIds)->countAllResults();
+            $db = db_connect();
+            $counts['categories'] = $db->table('categories')->whereIn('menu_id', $menuIds)->countAllResults();
+            $counts['products'] = $db->table('products')->whereIn('menu_id', $menuIds)->countAllResults();
+
+            $todayStart = date('Y-m-d 00:00:00');
+            $tomorrowStart = date('Y-m-d 00:00:00', strtotime('+1 day'));
+            $weekStart = date('Y-m-d 00:00:00', strtotime('monday this week'));
+            $monthStart = date('Y-m-01 00:00:00');
+            $nextMonthStart = date('Y-m-01 00:00:00', strtotime('first day of next month'));
+            $periods = [
+                'today' => [$todayStart, $tomorrowStart],
+                'week' => [$weekStart, $tomorrowStart],
+                'month' => [$monthStart, $nextMonthStart],
+            ];
+
+            foreach ($periods as $period => [$start, $end]) {
+                $counts[$period . '_orders'] = $db->table('orders')
+                    ->whereIn('menu_id', $menuIds)
+                    ->where('created_at >=', $start)
+                    ->where('created_at <', $end)
+                    ->countAllResults();
+
+                $periodAmount = $db->table('orders_sub os')
+                    ->select('COALESCE(SUM(p.product_price), 0) AS total_amount', false)
+                    ->join('orders o', 'o.id = os.order_id')
+                    ->join('products p', 'p.id = os.product_id')
+                    ->whereIn('o.menu_id', $menuIds)
+                    ->where('o.created_at >=', $start)
+                    ->where('o.created_at <', $end)
+                    ->get()
+                    ->getRowArray();
+                $counts[$period . '_amount'] = (float) ($periodAmount['total_amount'] ?? 0);
+            }
         }
 
         return $this->render('dashboard', ['counts' => $counts]);
@@ -36,6 +77,315 @@ class Cms extends BaseController
             ->getRowArray();
 
         return $this->render('profile', ['profile' => $profile ?? $user]);
+    }
+
+    public function qrCodes()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menu = $this->ownedMenus()[0] ?? null;
+
+        return $this->render('qr-codes', [
+            'menu' => $menu,
+            'menuUrl' => $menu === null ? '' : site_url((string) $menu['id']),
+        ]);
+    }
+
+    public function kitchen()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menu = $this->ownedMenus()[0] ?? null;
+        $kitchenData = $this->loadKitchenData($menu['id'] ?? null);
+
+        return $this->render('kitchen', [
+            'menu' => $menu,
+            'orders' => $kitchenData['orders'],
+            'orderCounts' => $kitchenData['orderCounts'],
+        ]);
+    }
+
+    public function kitchenUpdates()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return $this->response->setStatusCode(401)->setJSON(['error' => 'Authentication required.']);
+        }
+
+        $menu = $this->ownedMenus()[0] ?? null;
+        $kitchenData = $this->loadKitchenData($menu['id'] ?? null);
+        $afterId = filter_var($this->request->getGet('after_id'), FILTER_VALIDATE_INT);
+        $afterId = $afterId !== false && $afterId >= 0 ? $afterId : 0;
+        $newOrderIds = [];
+
+        if ($menu !== null) {
+            $newOrderIds = array_column(db_connect()->table('orders')
+                ->select('id')
+                ->where('menu_id', $menu['id'])
+                ->where('id >', $afterId)
+                ->orderBy('id', 'ASC')
+                ->get()
+                ->getResultArray(), 'id');
+        }
+        $version = hash('sha256', serialize([$menu['id'] ?? null, $kitchenData]));
+
+        return $this->response->setJSON([
+            'version' => $version,
+            'latestOrderId' => (int) ($kitchenData['orderCounts']['latest_order_id'] ?? 0),
+            'newOrderIds' => $newOrderIds,
+            'html' => view('cms/kitchen-live-data', [
+                'menu' => $menu,
+                'orders' => $kitchenData['orders'],
+                'orderCounts' => $kitchenData['orderCounts'],
+            ]),
+        ]);
+    }
+
+    private function loadKitchenData($menuId): array
+    {
+        $orders = [];
+        $orderCounts = [];
+        if ($menuId !== null) {
+            $db = db_connect();
+            $orderCounts = $db->table('orders')
+                ->select("COUNT(*) AS total_orders, MAX(id) AS latest_order_id, SUM(CASE WHEN order_status = '1' THEN 1 ELSE 0 END) AS pending_orders, SUM(CASE WHEN order_status = '3' THEN 1 ELSE 0 END) AS rejected_orders", false)
+                ->where('menu_id', $menuId)
+                ->get()
+                ->getRowArray() ?? [];
+
+            $orders = $db->table('orders')
+                ->where('menu_id', $menuId)
+                ->orderBy('order_status', 'ASC')
+                ->orderBy('id', 'DESC')
+                ->limit(50)
+                ->get()
+                ->getResultArray();
+
+            if ($orders !== []) {
+                $orderIds = array_column($orders, 'id');
+                $items = $db->table('orders_sub os')
+                    ->select('os.order_id, os.qty, os.price, p.id AS product_id, p.product_name')
+                    ->join('products p', 'p.id = os.product_id')
+                    ->whereIn('os.order_id', $orderIds)
+                    ->orderBy('os.order_id', 'ASC')
+                    ->orderBy('p.product_name', 'ASC')
+                    ->get()
+                    ->getResultArray();
+
+                $itemsByOrder = [];
+                foreach ($items as $item) {
+                    $itemsByOrder[$item['order_id']][] = $item;
+                }
+
+                foreach ($orders as &$order) {
+                    $order['items'] = $itemsByOrder[$order['id']] ?? [];
+                    $order['total_amount'] = array_sum(array_map(
+                        static fn ($item) => (int) ($item['qty'] ?? 0) * (float) ($item['price'] ?? 0),
+                        $order['items']
+                    ));
+                }
+                unset($order);
+            }
+        }
+
+        return [
+            'orders' => $orders,
+            'orderCounts' => $orderCounts,
+        ];
+    }
+
+    public function orderHistory()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menuIds = array_column($this->ownedMenus(), 'id');
+        $timezone = new \DateTimeZone(config('App')->appTimezone);
+        $today = new \DateTimeImmutable('today', $timezone);
+        $range = $this->request->getGet('range');
+        $range = is_string($range) && in_array($range, ['today', 'week', 'month', 'year', 'custom'], true) ? $range : 'today';
+        $startInput = $this->request->getGet('start_date');
+        $endInput = $this->request->getGet('end_date');
+        $startInput = is_string($startInput) ? $startInput : '';
+        $endInput = is_string($endInput) ? $endInput : '';
+        $rangeStart = $today;
+        $rangeEnd = $today->modify('+1 day');
+        $rangeLabel = 'Today';
+        $filterError = '';
+
+        if ($range === 'week') {
+            $rangeStart = $today->modify('monday this week');
+            $rangeLabel = 'This week';
+        } elseif ($range === 'month') {
+            $rangeStart = $today->modify('first day of this month');
+            $rangeLabel = 'This month';
+        } elseif ($range === 'year') {
+            $rangeStart = $today->setDate((int) $today->format('Y'), 1, 1);
+            $rangeLabel = 'This year';
+        } elseif ($range === 'custom') {
+            $customStart = \DateTimeImmutable::createFromFormat('!Y-m-d', $startInput, $timezone);
+            $customEnd = \DateTimeImmutable::createFromFormat('!Y-m-d', $endInput, $timezone);
+            $validCustomRange = $customStart !== false
+                && $customEnd !== false
+                && $customStart->format('Y-m-d') === $startInput
+                && $customEnd->format('Y-m-d') === $endInput
+                && $customStart <= $customEnd;
+
+            if ($validCustomRange) {
+                $rangeStart = $customStart;
+                $rangeEnd = $customEnd->modify('+1 day');
+                $rangeLabel = $customStart->format('M j, Y') . ' to ' . $customEnd->format('M j, Y');
+            } else {
+                $filterError = 'Enter a valid custom date range. Showing today until the dates are corrected.';
+            }
+        }
+
+        $orders = [];
+        $salesTotal = 0.0;
+        if ($menuIds !== []) {
+            $db = db_connect();
+            $orders = $db->table('orders')
+                ->select('id, menu_id, customer_id, order_status, created_at')
+                ->whereIn('menu_id', $menuIds)
+                ->where('order_status', '2')
+                ->where('created_at >=', $rangeStart->format('Y-m-d H:i:s'))
+                ->where('created_at <', $rangeEnd->format('Y-m-d H:i:s'))
+                ->orderBy('created_at', 'DESC')
+                ->orderBy('id', 'DESC')
+                ->get()
+                ->getResultArray();
+
+            if ($orders !== []) {
+                $items = $db->table('orders_sub os')
+                    ->select('os.order_id, os.qty, os.price, p.product_name')
+                    ->join('products p', 'p.id = os.product_id')
+                    ->whereIn('os.order_id', array_column($orders, 'id'))
+                    ->orderBy('os.order_id', 'ASC')
+                    ->orderBy('p.product_name', 'ASC')
+                    ->get()
+                    ->getResultArray();
+
+                $itemsByOrder = [];
+                foreach ($items as $item) {
+                    $itemsByOrder[$item['order_id']][] = $item;
+                }
+
+                foreach ($orders as &$order) {
+                    $order['items'] = $itemsByOrder[$order['id']] ?? [];
+                    $order['total_amount'] = array_sum(array_map(
+                        static fn ($item) => (int) ($item['qty'] ?? 0) * (float) ($item['price'] ?? 0),
+                        $order['items']
+                    ));
+                    $salesTotal += $order['total_amount'];
+                }
+                unset($order);
+            }
+        }
+
+        return $this->render('order-history', [
+            'orders' => $orders,
+            'salesTotal' => $salesTotal,
+            'range' => $range,
+            'rangeLabel' => $rangeLabel,
+            'startDate' => $startInput,
+            'endDate' => $endInput,
+            'filterError' => $filterError,
+        ]);
+    }
+
+    public function updateKitchenOrder($id)
+    {
+        if (!$this->ensureAuthenticated()) {
+            if ($this->request->isAJAX()) {
+                return $this->response->setStatusCode(401)->setJSON([
+                    'success' => false,
+                    'message' => 'Your session has expired. Please sign in again.',
+                ]);
+            }
+
+            return redirect()->to(site_url('/'));
+        }
+
+        $menu = $this->ownedMenus()[0] ?? null;
+        $orderId = filter_var($id, FILTER_VALIDATE_INT);
+        $status = $this->postString('status');
+        if ($menu === null || $orderId === false || !in_array($status, ['2', '3'], true)) {
+            if ($this->request->isAJAX()) {
+                return $this->response->setStatusCode(422)->setJSON([
+                    'success' => false,
+                    'message' => 'Invalid order action.',
+                ]);
+            }
+
+            return $this->backWithMessage('Invalid order action.', 'error', 'cms/kitchen');
+        }
+
+        $db = db_connect();
+        $pendingOrder = $db->table('orders')
+            ->select('id')
+            ->where('id', $orderId)
+            ->where('menu_id', $menu['id'])
+            ->where('order_status', '1')
+            ->get()
+            ->getRowArray();
+
+        if ($pendingOrder === null) {
+            if ($this->request->isAJAX()) {
+                return $this->response->setStatusCode(409)->setJSON([
+                    'success' => false,
+                    'message' => 'Order not found or already handled.',
+                ]);
+            }
+
+            return $this->backWithMessage('Order not found or already handled.', 'error', 'cms/kitchen');
+        }
+
+        $db->table('orders')
+            ->where('id', $orderId)
+            ->where('menu_id', $menu['id'])
+            ->where('order_status', '1')
+            ->update([
+                'order_status' => $status,
+            ]);
+
+        $statusLabel = $status === '2' ? 'confirmed' : 'rejected';
+        $message = 'Order ' . $statusLabel . ' !';
+
+        if ($this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'success' => true,
+                'message' => $message,
+            ]);
+        }
+
+        return $this->backWithMessage($message, 'success', 'cms/kitchen');
+    }
+
+    public function saveCallToWaiter()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menu = $this->ownedMenus()[0] ?? null;
+        $callToWaiter = $this->request->getPost('call_to_waiter');
+        if ($menu === null || !in_array($callToWaiter, ['0', '1'], true)) {
+            return $this->backWithMessage('Choose whether Call to Waiter is enabled.', 'error', 'cms/qr-codes');
+        }
+
+        db_connect()->table('menus')
+            ->where('id', $menu['id'])
+            ->where('userid', session()->get('auth_user')['id'])
+            ->update([
+                'call_to_waiter' => (int) $callToWaiter,
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+
+        return $this->backWithMessage('Call to Waiter setting saved.', 'success', 'cms/qr-codes');
     }
 
     public function menuSettings()
@@ -141,6 +491,7 @@ class Cms extends BaseController
             $values += [
                 'userid' => $user['id'],
                 'bestseller_active' => 0,
+                'call_to_waiter' => 0,
                 'banner_active' => 0,
                 'banner_desc_1' => null,
                 'banner_desc_2' => null,
@@ -576,7 +927,7 @@ class Cms extends BaseController
         }
 
         return db_connect()->table('menus')
-            ->select('id, menu_name, tag_line, menu_logo, menu_currency, is_pure_veg, bestseller_active, banner_active, banner_desc_1, banner_desc_2, banner_desc_3, banner_desc_4, banner_img')
+            ->select('id, menu_name, tag_line, menu_logo, menu_currency, is_pure_veg, bestseller_active, banner_active, banner_desc_1, banner_desc_2, banner_desc_3, banner_desc_4, banner_img, call_to_waiter')
             ->where('userid', $user['id'])
             ->orderBy('id', 'ASC')
             ->get()
@@ -606,6 +957,9 @@ class Cms extends BaseController
         $pageTitles = [
             'dashboard' => 'Dashboard',
             'profile' => 'Profile',
+            'qr-codes' => 'QR Codes',
+            'kitchen' => 'Kitchen',
+            'order-history' => 'Order History',
             'menu-settings' => 'Menu Settings',
             'products' => 'Products',
             'categories' => 'Categories',

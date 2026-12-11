@@ -14,6 +14,12 @@ $routes->post('login', 'Auth::login', ['filter' => 'csrf']);
 $routes->post('logout', 'Auth::logout', ['filter' => 'csrf']);
 $routes->get('cms', 'Cms::dashboard');
 $routes->get('cms/profile', 'Cms::profile');
+$routes->get('cms/qr-codes', 'Cms::qrCodes');
+$routes->get('cms/kitchen', 'Cms::kitchen');
+$routes->get('cms/kitchen/updates', 'Cms::kitchenUpdates');
+$routes->get('cms/order-history', 'Cms::orderHistory');
+$routes->post('cms/kitchen/orders/(:num)', 'Cms::updateKitchenOrder/$1', ['filter' => 'csrf']);
+$routes->post('cms/qr-codes/call-to-waiter', 'Cms::saveCallToWaiter', ['filter' => 'csrf']);
 $routes->get('cms/menu-settings', 'Cms::menuSettings');
 $routes->post('cms/menu-settings/save', 'Cms::saveMenuSettings', ['filter' => 'csrf']);
 $routes->post('cms/menu-settings/bestsellers', 'Cms::saveBestsellerSettings', ['filter' => 'csrf']);
@@ -24,6 +30,7 @@ $routes->post('cms/products/delete/(:num)', 'Cms::deleteProduct/$1', ['filter' =
 $routes->get('cms/categories', 'Cms::categories');
 $routes->post('cms/categories/save', 'Cms::saveCategory', ['filter' => 'csrf']);
 $routes->post('cms/categories/delete/(:num)', 'Cms::deleteCategory/$1', ['filter' => 'csrf']);
+$routes->post('(:num)/orders', 'Home::placeOrder/$1', ['filter' => 'csrf']);
 $routes->get('/(:any)', 'Home::index/$1');
 
 // $routes->get('(:num)',  'Home::index/$1');
