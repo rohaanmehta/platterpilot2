@@ -5,9 +5,10 @@ $rangeLabel = $rangeLabel ?? 'Today';
 $startDate = $startDate ?? '';
 $endDate = $endDate ?? '';
 $filterError = $filterError ?? '';
+$statusFilter = $statusFilter ?? 'all';
 $salesTotal = $salesTotal ?? 0;
-$statusLabels = [1 => 'Pending', 2 => 'Confirmed', 3 => 'Rejected'];
-$statusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected'];
+$statusLabels = [1 => 'Pending', 2 => 'Confirmed', 3 => 'Rejected', 4 => 'Delivered'];
+$statusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected', 4 => 'is-delivered'];
 ?>
 <section class="cms-page-heading cms-page-heading-row">
     <div>
@@ -29,6 +30,15 @@ $statusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected'];
             <option value="month" <?= $range === 'month' ? 'selected' : '' ?>>This month</option>
             <option value="year" <?= $range === 'year' ? 'selected' : '' ?>>This year</option>
             <option value="custom" <?= $range === 'custom' ? 'selected' : '' ?>>Custom range</option>
+        </select>
+    </label>
+    <label class="cms-history-period">Status
+        <select id="history-status" name="status">
+            <option value="all" <?= $statusFilter === 'all' ? 'selected' : '' ?>>All statuses</option>
+            <option value="1" <?= $statusFilter === '1' ? 'selected' : '' ?>>Pending</option>
+            <option value="2" <?= $statusFilter === '2' ? 'selected' : '' ?>>Confirmed</option>
+            <option value="3" <?= $statusFilter === '3' ? 'selected' : '' ?>>Rejected</option>
+            <option value="4" <?= $statusFilter === '4' ? 'selected' : '' ?>>Delivered</option>
         </select>
     </label>
     <div class="cms-history-custom-range" id="history-custom-range" <?= $range === 'custom' ? '' : 'hidden' ?>>
@@ -86,7 +96,7 @@ $statusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected'];
         </table>
     </div>
     <footer class="cms-history-total">
-        <span>Total sales for <?= esc($rangeLabel) ?></span>
+        <span>Total amount</span>
         <strong>₹<?= esc(number_format((float) $salesTotal, 2)) ?></strong>
     </footer>
 </section>

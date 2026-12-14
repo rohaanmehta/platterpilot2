@@ -1,4 +1,7 @@
-<?php $menu = $menu ?? []; ?>
+<?php
+$menu = $menu ?? [];
+$initialCart = $initialCart ?? [];
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -63,14 +66,14 @@
                 </div>
             <?php } ?>
 
-            <!-- <button class="cart-button" type="button" aria-label="Open cart" style="display:none">
+            <button class="cart-button" id="cart-button" type="button" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cart-dialog">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="9" cy="20" r="1"></circle>
                     <circle cx="18" cy="20" r="1"></circle>
                     <path d="M3 4h2l2.4 10.5a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 2-1.6L20.4 7H6"></path>
                 </svg>
                 <span class="cart-count">0</span>
-            </button> -->
+            </button>
         </div>
     </header>
 
@@ -123,9 +126,15 @@
 
                     <?php foreach ($bestsellers as $item) { ?>
                         <?php $dietType = $isPureVegMenu ? 'veg' : ((int) $item['is_nonveg'] === 1 ? 'nonveg' : 'veg'); ?>
-                        <article class="food-card" data-diet="<?= $dietType ?>" data-name="<?= esc(mb_strtolower($item['product_name'], 'UTF-8')) ?>" data-description="<?= esc($item['product_description'] ?? '') ?>">
+                        <?php
+                            $productImage = (string) ($item['product_image'] ?? '');
+                            $productImageUrl = $productImage === ''
+                                ? ''
+                                : (preg_match('#^https?://#i', $productImage) ? $productImage : base_url(ltrim($productImage, '/')));
+                        ?>
+                        <article class="food-card" data-product-id="<?= esc((string) $item['id']) ?>" data-diet="<?= $dietType ?>" data-name="<?= esc(mb_strtolower($item['product_name'], 'UTF-8')) ?>" data-description="<?= esc($item['product_description'] ?? '') ?>" data-price="<?= esc((string) $item['product_price']) ?>" data-image="<?= esc($productImageUrl) ?>">
                             <div class="food-photo">
-                                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="<?= esc($item['product_name']) ?>">
+                                <?php if ($productImageUrl !== '') { ?><img src="<?= esc($productImageUrl) ?>" alt="<?= esc($item['product_name']) ?>"><?php } else { ?><span class="food-photo-empty" aria-label="<?= esc($item['product_name']) ?>">P</span><?php } ?>
 
                                 <?php if ($dietType === 'nonveg') { ?>
                                     <span class="diet-badge nonveg" title="Non-vegetarian"></span>
@@ -224,7 +233,13 @@
                                     : $description;
                                 $dietType = $isPureVegMenu ? 'veg' : ((int) $product['is_nonveg'] === 1 ? 'nonveg' : 'veg');
                             ?>
-                                <div class="accordion-item" data-diet="<?= $dietType ?>" data-price="<?= esc((string) ($product['product_price'] ?? '')) ?>" data-description="<?= esc($description) ?>">
+                                <?php
+                                    $productImage = (string) ($product['product_image'] ?? '');
+                                    $productImageUrl = $productImage === ''
+                                        ? ''
+                                        : (preg_match('#^https?://#i', $productImage) ? $productImage : base_url(ltrim($productImage, '/')));
+                                ?>
+                                <div class="accordion-item" data-product-id="<?= esc((string) $product['id']) ?>" data-diet="<?= $dietType ?>" data-price="<?= esc((string) ($product['product_price'] ?? '')) ?>" data-description="<?= esc($description) ?>" data-image="<?= esc($productImageUrl) ?>">
                                     <div>
                                         <?php if ($dietType === 'nonveg') { ?>
                                             <span class="diet-badge nonveg" title="Non-vegetarian"></span>
@@ -243,7 +258,7 @@
                                             <?php } ?>
                                         </p>
                                     </div>
-                                    <div class="accordion-item-image"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=350&amp;q=85" alt="<?= $product['name'] ?>">
+                                    <div class="accordion-item-image"><?php if ($productImageUrl !== '') { ?><img src="<?= esc($productImageUrl) ?>" alt="<?= esc($product['name']) ?>"><?php } else { ?><span class="accordion-item-image-empty" aria-label="<?= esc($product['name']) ?>">P</span><?php } ?>
                                         <!-- <button style="display:none" class="add-btn" type="button">ADD <span>+</span></button> -->
                                     </div>
                                 </div>
@@ -351,6 +366,30 @@
         </div>
     </dialog>
 
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-dialog-title">
+        <div class="cart-dialog-header">
+            <div>
+                <p class="cart-dialog-eyebrow">YOUR ORDER</p>
+                <h2 id="cart-dialog-title">Your cart</h2>
+            </div>
+            <button class="cart-dialog-close" type="button" aria-label="Close cart">×</button>
+        </div>
+        <div class="cart-dialog-body">
+            <p class="cart-empty" id="cart-empty">Your cart is empty</p>
+            <ul class="cart-items" id="cart-items"></ul>
+        </div>
+        <form class="cart-dialog-footer" action="<?= site_url((string) ($menu['id'] ?? 0) . '/orders') ?>" method="post">
+            <?= csrf_field() ?>
+            <div class="cart-checkout-fields">
+                <label>Name<input type="text" name="customer_name" maxlength="150" autocomplete="name" required></label>
+                <label>Phone number<input type="tel" name="customer_no" maxlength="20" autocomplete="tel" required></label>
+            </div>
+            <div class="cart-dialog-total" id="cart-dialog-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+            <button class="cart-place-order" type="submit" id="cart-place-order" disabled>Place order</button>
+            <button class="cart-back-button" type="button" id="cart-back-button" hidden>Back to menu</button>
+        </form>
+    </dialog>
+
     <div class="toast" role="status" aria-live="polite">Added to your cart</div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -397,7 +436,26 @@
         const searchInput = document.querySelector('#dishSearch');
         const cartCounts = [...document.querySelectorAll('.cart-count')];
         const toast = document.querySelector('.toast');
-        let cart = 0;
+        const cartButton = document.querySelector('#cart-button');
+        const cartDialog = document.querySelector('#cart-dialog');
+        const cartItemsElement = document.querySelector('#cart-items');
+        const cartEmptyElement = document.querySelector('#cart-empty');
+        const cartTotalElement = document.querySelector('#cart-total');
+        const cartPlaceOrderButton = document.querySelector('#cart-place-order');
+        const cartCheckoutFields = document.querySelector('.cart-checkout-fields');
+        const cartDialogTotal = document.querySelector('#cart-dialog-total');
+        const cartBackButton = document.querySelector('#cart-back-button');
+        let cartItems = <?= json_encode(array_map(static fn ($item) => [
+            'id' => (int) ($item['id'] ?? 0),
+            'name' => (string) ($item['name'] ?? ''),
+            'price' => (float) ($item['price'] ?? 0),
+            'quantity' => (int) ($item['quantity'] ?? 0),
+            'is_takeaway' => (int) ($item['is_takeaway'] ?? 0),
+            'image' => (string) ($item['image'] ?? ''),
+        ], $initialCart), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        const cartMenuId = <?= (int) ($menu['id'] ?? 0) ?>;
+        const csrfName = document.querySelector('#cart-dialog input[name^="csrf_"]')?.name;
+        const csrfValue = document.querySelector('#cart-dialog input[name^="csrf_"]')?.value;
 
         function applyFilters() {
             const active = document.querySelector('.filter-toggle button.active')?.dataset.filter || 'all';
@@ -484,6 +542,7 @@
             const rawPrice = product.dataset.price || priceText.replace(/[^\d.]/g, '');
             const parsedPrice = Number.parseFloat(rawPrice);
             const image = product.querySelector('img');
+            const selectedImage = product.dataset.image || image?.src || '';
 
             productDialogName.textContent = name;
             productDialogPrice.textContent = priceText;
@@ -493,6 +552,8 @@
             productDialogImage.src = image?.src || '';
             productDialogImage.alt = name;
             productDialogDiet.className = `diet-badge ${product.dataset.diet}`;
+            productDialog.dataset.productId = product.dataset.productId || '';
+            productDialog.dataset.productImage = selectedImage;
             selectedProductPrice = Number.isFinite(parsedPrice) ? parsedPrice : null;
             selectedProductQuantity = 1;
             updateProductAddButton();
@@ -510,12 +571,175 @@
             updateProductAddButton();
         });
         document.querySelector('#product-quantity-increase').addEventListener('click', () => {
-            selectedProductQuantity += 1;
+            selectedProductQuantity = Math.min(10, selectedProductQuantity + 1);
             updateProductAddButton();
         });
+        async function syncCartItem(productId, quantity) {
+            if (!productId) return false;
+            const body = new FormData();
+            body.append('product_id', String(productId));
+            body.append('quantity', String(quantity));
+            const selectedItem = cartItems.find(item => Number(item.id) === Number(productId));
+            body.append('is_takeaway', selectedItem?.is_takeaway === 1 ? '1' : '0');
+            if (csrfName) body.append(csrfName, csrfValue);
+
+            try {
+                const response = await fetch(`<?= site_url((string) ($menu['id'] ?? 0)) ?>/cart/update`, {
+                    method: 'POST',
+                    body,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message || 'Could not update cart.');
+                return true;
+            } catch (error) {
+                toast.textContent = error.message || 'Could not update cart.';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 1400);
+                return false;
+            }
+        }
+
+        function addCartItem(name, price, quantity = 1, productId = null, image = '') {
+            const existingItem = cartItems.find(item => Number(item.id) === Number(productId));
+            if (existingItem) {
+                existingItem.quantity += quantity;
+                if (image) existingItem.image = image;
+            } else {
+                cartItems.push({ id: productId, name, price, quantity, is_takeaway: 0, image });
+            }
+            renderCart();
+            if (productId) {
+                const body = new FormData();
+                body.append('product_id', String(productId));
+                body.append('quantity', String(quantity));
+                if (csrfName) body.append(csrfName, csrfValue);
+                fetch(`<?= site_url((string) ($menu['id'] ?? 0)) ?>/cart/add`, {
+                    method: 'POST',
+                    body,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                })
+                    .then(response => response.json())
+                    .then(result => {
+                        if (!result.success || !Array.isArray(result.items)) return;
+                        const serverItem = result.items.find(item => Number(item.id) === Number(productId));
+                        if (!serverItem) return;
+                        const cartItem = cartItems.find(item => Number(item.id) === Number(productId));
+                        if (cartItem) {
+                            cartItem.image = serverItem.image || cartItem.image;
+                            cartItem.is_takeaway = Number(serverItem.is_takeaway ?? cartItem.is_takeaway);
+                            renderCart();
+                        }
+                    })
+                    .catch(() => {});
+            }
+        }
+
+        function renderCart() {
+            const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+            const cartTotal = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+
+            cartCounts.forEach(count => count.textContent = itemCount);
+            cartEmptyElement.hidden = cartItems.length > 0;
+            const isEmpty = cartItems.length === 0;
+            cartPlaceOrderButton.disabled = isEmpty;
+            cartPlaceOrderButton.hidden = isEmpty;
+            cartCheckoutFields.hidden = isEmpty;
+            cartDialogTotal.hidden = isEmpty;
+            cartBackButton.hidden = !isEmpty;
+            cartItemsElement.innerHTML = cartItems.map((item, index) => `
+                <li class="cart-item">
+                    ${item.image ? `<img class="cart-item-image" src="${escapeCartText(item.image)}" alt="${escapeCartText(item.name)}">` : '<span class="cart-item-image cart-item-image-empty" aria-hidden="true">P</span>'}
+                    <span class="cart-item-name">${escapeCartText(item.name)}</span>
+                    <div class="cart-item-controls">
+                        <button type="button" data-cart-action="decrease" data-cart-index="${index}" aria-label="Decrease ${escapeCartText(item.name)} quantity">−</button>
+                        <span>${item.quantity}</span>
+                        <button type="button" data-cart-action="increase" data-cart-index="${index}" aria-label="Increase ${escapeCartText(item.name)} quantity" ${item.quantity >= 10 ? 'disabled' : ''}>+</button>
+                    </div>
+                    <strong class="cart-item-price">${formatProductPrice(item.price * item.quantity)}</strong>
+                    <label class="cart-item-takeaway">
+                        <input type="checkbox" data-cart-takeaway data-cart-index="${index}" ${item.is_takeaway === 1 ? 'checked' : ''}>
+                        <span>Takeaway</span>
+                    </label>
+                </li>
+            `).join('');
+            cartTotalElement.textContent = formatProductPrice(cartTotal);
+        }
+
+        function escapeCartText(value) {
+            const element = document.createElement('span');
+            element.textContent = value;
+            return element.innerHTML;
+        }
+
+        renderCart();
+
+        cartDialog.querySelector('form.cart-dialog-footer').addEventListener('submit', event => {
+            if (cartItems.length === 0) {
+                event.preventDefault();
+                toast.textContent = 'Your cart is empty.';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 1400);
+            }
+        });
+
+        cartBackButton.addEventListener('click', () => cartDialog.close());
+
+        cartButton.addEventListener('click', () => cartDialog.showModal());
+        cartDialog.querySelector('.cart-dialog-close').addEventListener('click', () => cartDialog.close());
+        cartDialog.addEventListener('click', event => {
+            if (event.target === cartDialog) cartDialog.close();
+        });
+        cartItemsElement.addEventListener('change', async event => {
+            const checkbox = event.target.closest('[data-cart-takeaway]');
+            if (!checkbox) return;
+
+            const index = Number(checkbox.dataset.cartIndex);
+            const item = cartItems[index];
+            if (!item) return;
+
+            checkbox.disabled = true;
+            item.is_takeaway = checkbox.checked ? 1 : 0;
+            const updated = await syncCartItem(item.id, item.quantity);
+            if (!updated) {
+                item.is_takeaway = checkbox.checked ? 0 : 1;
+                checkbox.checked = item.is_takeaway === 1;
+            }
+            checkbox.disabled = false;
+        });
+
+        cartItemsElement.addEventListener('click', async event => {
+            const control = event.target.closest('[data-cart-action]');
+            if (!control) return;
+            const index = Number(control.dataset.cartIndex);
+            const item = cartItems[index];
+            if (!item) return;
+
+            const action = control.dataset.cartAction;
+            const nextQuantity = action === 'increase'
+                ? Math.min(10, item.quantity + 1)
+                : action === 'remove'
+                    ? 0
+                    : item.quantity - 1;
+
+            control.disabled = true;
+            const updated = await syncCartItem(item.id, nextQuantity);
+            if (!updated) {
+                control.disabled = false;
+                return;
+            }
+
+            if (nextQuantity === 0) {
+                cartItems.splice(index, 1);
+            } else {
+                item.quantity = nextQuantity;
+            }
+            renderCart();
+        });
+
         productAddButton.addEventListener('click', () => {
-            cart += selectedProductQuantity;
-            cartCounts.forEach(count => count.textContent = cart);
+            const productId = document.querySelector('.product-dialog')?.dataset.productId;
+            addCartItem(productDialogName.textContent, selectedProductPrice ?? 0, selectedProductQuantity, productId, productDialog.dataset.productImage || productDialogImage.src);
             toast.textContent = `${selectedProductQuantity} ${selectedProductQuantity === 1 ? 'item' : 'items'} added to your cart`;
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 1400);
@@ -523,8 +747,11 @@
         });
 
         document.querySelectorAll('.add-btn').forEach(button => button.addEventListener('click', () => {
-            cart += 1;
-            cartCounts.forEach(count => count.textContent = cart);
+            const product = button.closest('.food-card, .accordion-item[data-diet]');
+            const name = product?.querySelector('h3')?.textContent.trim() || 'Item';
+            const priceText = product?.querySelector('.price')?.textContent || '';
+            const price = Number.parseFloat(product?.dataset.price || priceText.replace(/[^\d.]/g, '')) || 0;
+            addCartItem(name, price, 1, product?.dataset.productId || null, product?.dataset.image || product?.querySelector('img')?.src || '');
             button.classList.add('added');
             button.innerHTML = 'ADDED <span>✓</span>';
             toast.classList.add('show');

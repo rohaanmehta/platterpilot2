@@ -30,6 +30,8 @@ $routes->post('cms/products/delete/(:num)', 'Cms::deleteProduct/$1', ['filter' =
 $routes->get('cms/categories', 'Cms::categories');
 $routes->post('cms/categories/save', 'Cms::saveCategory', ['filter' => 'csrf']);
 $routes->post('cms/categories/delete/(:num)', 'Cms::deleteCategory/$1', ['filter' => 'csrf']);
+$routes->post('(:num)/cart/add', 'Home::addCartItem/$1');
+$routes->post('(:num)/cart/update', 'Home::updateCartItem/$1');
 $routes->post('(:num)/orders', 'Home::placeOrder/$1', ['filter' => 'csrf']);
 $routes->get('/(:any)', 'Home::index/$1');
 

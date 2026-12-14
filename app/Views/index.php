@@ -24,12 +24,12 @@
                 <a href="#how-it-works">How it works</a>
             </nav>
 
-            <a class="home-header-cta" href="#how-it-works">Explore the steps <span aria-hidden="true">→</span></a>
+            <a class="home-header-cta" href="#how-it-works">Explore the steps <span aria-hidden="true"></span></a>
             <div class="home-auth-actions">
                 <?php if (!empty($authUser)) { ?>
                     <span class="home-user-name">Hi, <?= esc($authUser['name']) ?></span>
                     <details class="home-admin-menu">
-                        <summary class="home-auth-button home-auth-admin">Admin <span aria-hidden="true">⌄</span></summary>
+                        <summary class="home-auth-button home-auth-admin">Admin <span aria-hidden="true"></span></summary>
                         <div class="home-admin-dropdown">
                             <a href="<?= site_url('cms') ?>">Menu Maker</a>
                             <form action="<?= site_url('logout') ?>" method="post">
@@ -47,7 +47,7 @@
     </header>
 
     <?php if (!empty($authMessage)) { ?>
-        <p class="home-auth-notice" role="status"><?= esc($authMessage) ?></p>
+        <!-- <p class="home-auth-notice" role="status"><//?= esc($authMessage) ?></p> -->
     <?php } ?>
 
     <dialog class="auth-dialog" id="login-dialog" aria-labelledby="login-title">

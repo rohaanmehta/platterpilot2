@@ -43,6 +43,7 @@ class Cms extends BaseController
             foreach ($periods as $period => [$start, $end]) {
                 $counts[$period . '_orders'] = $db->table('orders')
                     ->whereIn('menu_id', $menuIds)
+                    ->where('order_status', '4')
                     ->where('created_at >=', $start)
                     ->where('created_at <', $end)
                     ->countAllResults();
@@ -135,6 +136,8 @@ class Cms extends BaseController
         return $this->response->setJSON([
             'version' => $version,
             'latestOrderId' => (int) ($kitchenData['orderCounts']['latest_order_id'] ?? 0),
+            'pendingOrders' => (int) ($kitchenData['orderCounts']['pending_orders'] ?? 0),
+            'completedOrders' => (int) ($kitchenData['orderCounts']['completed_orders'] ?? 0),
             'newOrderIds' => $newOrderIds,
             'html' => view('cms/kitchen-live-data', [
                 'menu' => $menu,
@@ -151,7 +154,7 @@ class Cms extends BaseController
         if ($menuId !== null) {
             $db = db_connect();
             $orderCounts = $db->table('orders')
-                ->select("COUNT(*) AS total_orders, MAX(id) AS latest_order_id, SUM(CASE WHEN order_status = '1' THEN 1 ELSE 0 END) AS pending_orders, SUM(CASE WHEN order_status = '3' THEN 1 ELSE 0 END) AS rejected_orders", false)
+                ->select("COUNT(*) AS total_orders, MAX(id) AS latest_order_id, SUM(CASE WHEN order_status = '1' THEN 1 ELSE 0 END) AS pending_orders, SUM(CASE WHEN order_status = '4' THEN 1 ELSE 0 END) AS completed_orders, SUM(CASE WHEN order_status = '3' THEN 1 ELSE 0 END) AS rejected_orders", false)
                 ->where('menu_id', $menuId)
                 ->get()
                 ->getRowArray() ?? [];
@@ -167,7 +170,7 @@ class Cms extends BaseController
             if ($orders !== []) {
                 $orderIds = array_column($orders, 'id');
                 $items = $db->table('orders_sub os')
-                    ->select('os.order_id, os.qty, os.price, p.id AS product_id, p.product_name')
+                    ->select('os.order_id, os.qty, os.price, p.id AS product_id, p.product_name,os.is_takeaway')
                     ->join('products p', 'p.id = os.product_id')
                     ->whereIn('os.order_id', $orderIds)
                     ->orderBy('os.order_id', 'ASC')
@@ -210,8 +213,10 @@ class Cms extends BaseController
         $range = is_string($range) && in_array($range, ['today', 'week', 'month', 'year', 'custom'], true) ? $range : 'today';
         $startInput = $this->request->getGet('start_date');
         $endInput = $this->request->getGet('end_date');
+        $statusFilter = $this->request->getGet('status');
         $startInput = is_string($startInput) ? $startInput : '';
         $endInput = is_string($endInput) ? $endInput : '';
+        $statusFilter = is_string($statusFilter) && in_array($statusFilter, ['all', '1', '2', '3', '4'], true) ? $statusFilter : 'all';
         $rangeStart = $today;
         $rangeEnd = $today->modify('+1 day');
         $rangeLabel = 'Today';
@@ -248,10 +253,17 @@ class Cms extends BaseController
         $salesTotal = 0.0;
         if ($menuIds !== []) {
             $db = db_connect();
-            $orders = $db->table('orders')
+            $ordersQuery = $db->table('orders')
                 ->select('id, menu_id, customer_id, order_status, created_at')
-                ->whereIn('menu_id', $menuIds)
-                ->where('order_status', '2')
+                ->whereIn('menu_id', $menuIds);
+
+            if ($statusFilter === 'all') {
+                $ordersQuery->whereIn('order_status', ['1', '2', '3', '4']);
+            } else {
+                $ordersQuery->where('order_status', $statusFilter);
+            }
+
+            $orders = $ordersQuery
                 ->where('created_at >=', $rangeStart->format('Y-m-d H:i:s'))
                 ->where('created_at <', $rangeEnd->format('Y-m-d H:i:s'))
                 ->orderBy('created_at', 'DESC')
@@ -293,6 +305,7 @@ class Cms extends BaseController
             'rangeLabel' => $rangeLabel,
             'startDate' => $startInput,
             'endDate' => $endInput,
+            'statusFilter' => $statusFilter,
             'filterError' => $filterError,
         ]);
     }
@@ -313,7 +326,7 @@ class Cms extends BaseController
         $menu = $this->ownedMenus()[0] ?? null;
         $orderId = filter_var($id, FILTER_VALIDATE_INT);
         $status = $this->postString('status');
-        if ($menu === null || $orderId === false || !in_array($status, ['2', '3'], true)) {
+        if ($menu === null || $orderId === false || !in_array($status, ['2', '3', '4'], true)) {
             if ($this->request->isAJAX()) {
                 return $this->response->setStatusCode(422)->setJSON([
                     'success' => false,
@@ -325,11 +338,12 @@ class Cms extends BaseController
         }
 
         $db = db_connect();
+        $requiredStatus = $status === '4' ? '2' : '1';
         $pendingOrder = $db->table('orders')
             ->select('id')
             ->where('id', $orderId)
             ->where('menu_id', $menu['id'])
-            ->where('order_status', '1')
+            ->where('order_status', $requiredStatus)
             ->get()
             ->getRowArray();
 
@@ -347,12 +361,16 @@ class Cms extends BaseController
         $db->table('orders')
             ->where('id', $orderId)
             ->where('menu_id', $menu['id'])
-            ->where('order_status', '1')
+            ->where('order_status', $requiredStatus)
             ->update([
                 'order_status' => $status,
             ]);
 
-        $statusLabel = $status === '2' ? 'confirmed' : 'rejected';
+        $statusLabel = match ($status) {
+            '2' => 'confirmed',
+            '3' => 'rejected',
+            '4' => 'delivered',
+        };
         $message = 'Order ' . $statusLabel . ' !';
 
         if ($this->request->isAJAX()) {
