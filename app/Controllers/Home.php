@@ -216,8 +216,15 @@ class Home extends BaseController
         $customerNo = trim((string) $this->request->getPost('customer_no'));
         $items = $menuId !== false ? $this->getCart((int) $menuId) : [];
 
-        if ($menuId === false || $customerName === '' || $customerNo === '') {
-            return redirect()->back()->with('order_error', 'Enter your name and phone number.');
+        if (
+            $menuId === false
+            || $customerName === ''
+            || mb_strlen($customerName, 'UTF-8') > 50
+            || preg_match('/[0-9]/', $customerName)
+            || $customerNo === ''
+            || !preg_match('/^[0-9]{10}$/', $customerNo)
+        ) {
+            return redirect()->back()->with('order_error', 'Enter a name up to 50 characters and a 10-digit phone number.');
         }
         if ($items === []) {
             return redirect()->back()->with('order_error', 'Your cart is empty.');

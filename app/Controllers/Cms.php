@@ -153,14 +153,23 @@ class Cms extends BaseController
         $orderCounts = [];
         if ($menuId !== null) {
             $db = db_connect();
+            $timezone = new \DateTimeZone(config('App')->appTimezone);
+            $today = new \DateTimeImmutable('today', $timezone);
+            $todayStart = $today->format('Y-m-d H:i:s');
+            $tomorrowStart = $today->modify('+1 day')->format('Y-m-d H:i:s');
+
             $orderCounts = $db->table('orders')
                 ->select("COUNT(*) AS total_orders, MAX(id) AS latest_order_id, SUM(CASE WHEN order_status = '1' THEN 1 ELSE 0 END) AS pending_orders, SUM(CASE WHEN order_status = '4' THEN 1 ELSE 0 END) AS completed_orders, SUM(CASE WHEN order_status = '3' THEN 1 ELSE 0 END) AS rejected_orders", false)
                 ->where('menu_id', $menuId)
+                ->where('created_at >=', $todayStart)
+                ->where('created_at <', $tomorrowStart)
                 ->get()
                 ->getRowArray() ?? [];
 
             $orders = $db->table('orders')
                 ->where('menu_id', $menuId)
+                ->where('created_at >=', $todayStart)
+                ->where('created_at <', $tomorrowStart)
                 ->orderBy('order_status', 'ASC')
                 ->orderBy('id', 'DESC')
                 ->limit(50)

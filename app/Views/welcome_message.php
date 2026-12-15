@@ -14,6 +14,7 @@ $initialCart = $initialCart ?? [];
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= base_url('public/assets/css/digital-menu.css') ?>?v=<?= filemtime(FCPATH . 'public/assets/css/digital-menu.css') ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
     <style>
@@ -369,20 +370,28 @@ $initialCart = $initialCart ?? [];
     <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-dialog-title">
         <div class="cart-dialog-header">
             <div>
-                <p class="cart-dialog-eyebrow">YOUR ORDER</p>
+                <!-- <p class="cart-dialog-eyebrow">YOUR ORDER</p> -->
                 <h2 id="cart-dialog-title">Your cart</h2>
             </div>
-            <button class="cart-dialog-close" type="button" aria-label="Close cart">×</button>
+            <button class="cart-dialog-close" type="button" aria-label="Close cart"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
         <div class="cart-dialog-body">
-            <p class="cart-empty" id="cart-empty">Your cart is empty</p>
+            <div class="cart-empty" id="cart-empty">
+                <div class="cart-empty-art" aria-hidden="true">
+                    <span class="cart-empty-ring"></span>
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <i class="fa-solid fa-leaf cart-empty-leaf"></i>
+                </div>
+                <h3>Your cart is empty</h3>
+                <p>Add something delicious to get started.</p>
+            </div>
             <ul class="cart-items" id="cart-items"></ul>
         </div>
         <form class="cart-dialog-footer" action="<?= site_url((string) ($menu['id'] ?? 0) . '/orders') ?>" method="post">
             <?= csrf_field() ?>
             <div class="cart-checkout-fields">
-                <label>Name<input type="text" name="customer_name" maxlength="150" autocomplete="name" required></label>
-                <label>Phone number<input type="tel" name="customer_no" maxlength="20" autocomplete="tel" required></label>
+                <label>Name (Who do we call for? ) <input type="text" name="customer_name" maxlength="50" autocomplete="name" pattern="[^0-9]+" title="Enter a name without numbers (maximum 50 characters)" required></label>
+                <label>Mobile No (To maintain your order history for discounts) <input type="tel" name="customer_no" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" title="Enter exactly 10 digits" required></label>
             </div>
             <div class="cart-dialog-total" id="cart-dialog-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
             <button class="cart-place-order" type="submit" id="cart-place-order" disabled>Place order</button>
@@ -445,6 +454,15 @@ $initialCart = $initialCart ?? [];
         const cartCheckoutFields = document.querySelector('.cart-checkout-fields');
         const cartDialogTotal = document.querySelector('#cart-dialog-total');
         const cartBackButton = document.querySelector('#cart-back-button');
+        const customerNameInput = document.querySelector('input[name="customer_name"]');
+        const customerNoInput = document.querySelector('input[name="customer_no"]');
+
+        customerNameInput?.addEventListener('input', () => {
+            customerNameInput.value = customerNameInput.value.replace(/[0-9]/g, '');
+        });
+        customerNoInput?.addEventListener('input', () => {
+            customerNoInput.value = customerNoInput.value.replace(/[^0-9]/g, '');
+        });
         let cartItems = <?= json_encode(array_map(static fn ($item) => [
             'id' => (int) ($item['id'] ?? 0),
             'name' => (string) ($item['name'] ?? ''),
@@ -601,9 +619,17 @@ $initialCart = $initialCart ?? [];
         }
 
         function addCartItem(name, price, quantity = 1, productId = null, image = '') {
+            if (!productId) {
+                toast.textContent = 'Could not add this item.';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 1400);
+                return;
+            }
+
+            quantity = Math.min(10, Math.max(1, Number(quantity) || 1));
             const existingItem = cartItems.find(item => Number(item.id) === Number(productId));
             if (existingItem) {
-                existingItem.quantity += quantity;
+                existingItem.quantity = Math.min(10, existingItem.quantity + quantity);
                 if (image) existingItem.image = image;
             } else {
                 cartItems.push({ id: productId, name, price, quantity, is_takeaway: 0, image });
@@ -674,7 +700,7 @@ $initialCart = $initialCart ?? [];
 
         renderCart();
 
-        cartDialog.querySelector('form.cart-dialog-footer').addEventListener('submit', event => {
+        cartDialog.querySelector('form.cart-dialog-footer')?.addEventListener('submit', event => {
             if (cartItems.length === 0) {
                 event.preventDefault();
                 toast.textContent = 'Your cart is empty.';
@@ -686,7 +712,7 @@ $initialCart = $initialCart ?? [];
         cartBackButton.addEventListener('click', () => cartDialog.close());
 
         cartButton.addEventListener('click', () => cartDialog.showModal());
-        cartDialog.querySelector('.cart-dialog-close').addEventListener('click', () => cartDialog.close());
+        cartDialog.querySelector('.cart-dialog-close')?.addEventListener('click', () => cartDialog.close());
         cartDialog.addEventListener('click', event => {
             if (event.target === cartDialog) cartDialog.close();
         });
@@ -738,7 +764,7 @@ $initialCart = $initialCart ?? [];
         });
 
         productAddButton.addEventListener('click', () => {
-            const productId = document.querySelector('.product-dialog')?.dataset.productId;
+            const productId = productDialog.dataset.productId;
             addCartItem(productDialogName.textContent, selectedProductPrice ?? 0, selectedProductQuantity, productId, productDialog.dataset.productImage || productDialogImage.src);
             toast.textContent = `${selectedProductQuantity} ${selectedProductQuantity === 1 ? 'item' : 'items'} added to your cart`;
             toast.classList.add('show');
