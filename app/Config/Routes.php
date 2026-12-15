@@ -32,6 +32,7 @@ $routes->post('cms/categories/save', 'Cms::saveCategory', ['filter' => 'csrf']);
 $routes->post('cms/categories/delete/(:num)', 'Cms::deleteCategory/$1', ['filter' => 'csrf']);
 $routes->post('(:num)/cart/add', 'Home::addCartItem/$1');
 $routes->post('(:num)/cart/update', 'Home::updateCartItem/$1');
+$routes->post('(:num)/call-waiter', 'Home::callWaiter/$1', ['filter' => 'csrf']);
 $routes->post('(:num)/orders', 'Home::placeOrder/$1', ['filter' => 'csrf']);
 $routes->get('/(:any)', 'Home::index/$1');
 

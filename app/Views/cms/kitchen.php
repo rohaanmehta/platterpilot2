@@ -1,8 +1,9 @@
 <?php
 $orders = $orders ?? [];
+$waiterCalls = $waiterCalls ?? [];
 $menu = $menu ?? null;
 $orderCounts = $orderCounts ?? [];
-$liveData = ['orders' => $orders, 'orderCounts' => $orderCounts];
+$liveData = ['orders' => $orders, 'waiterCalls' => $waiterCalls, 'orderCounts' => $orderCounts];
 $liveVersion = hash('sha256', serialize([$menu['id'] ?? null, $liveData]));
 $pageTitle = 'Kitchen';
 $activePage = 'kitchen';
@@ -21,7 +22,7 @@ $activePage = 'kitchen';
 </section>
 
 <div id="kitchen-live-data" data-version="<?= esc($liveVersion) ?>" data-latest-order-id="<?= esc((string) (int) ($orderCounts['latest_order_id'] ?? 0)) ?>" aria-live="polite">
-    <?= view('cms/kitchen-live-data', ['menu' => $menu, 'orders' => $orders, 'orderCounts' => $orderCounts]) ?>
+    <?= view('cms/kitchen-live-data', ['menu' => $menu, 'orders' => $orders, 'waiterCalls' => $waiterCalls, 'orderCounts' => $orderCounts]) ?>
 </div>
 <div id="kitchen-notifications" class="cms-kitchen-notifications" aria-live="polite" aria-atomic="false"></div>
 

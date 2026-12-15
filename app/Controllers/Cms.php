@@ -106,6 +106,7 @@ class Cms extends BaseController
         return $this->render('kitchen', [
             'menu' => $menu,
             'orders' => $kitchenData['orders'],
+            'waiterCalls' => $kitchenData['waiterCalls'],
             'orderCounts' => $kitchenData['orderCounts'],
         ]);
     }
@@ -142,6 +143,7 @@ class Cms extends BaseController
             'html' => view('cms/kitchen-live-data', [
                 'menu' => $menu,
                 'orders' => $kitchenData['orders'],
+                'waiterCalls' => $kitchenData['waiterCalls'],
                 'orderCounts' => $kitchenData['orderCounts'],
             ]),
         ]);
@@ -150,6 +152,7 @@ class Cms extends BaseController
     private function loadKitchenData($menuId): array
     {
         $orders = [];
+        $waiterCalls = [];
         $orderCounts = [];
         if ($menuId !== null) {
             $db = db_connect();
@@ -170,8 +173,18 @@ class Cms extends BaseController
                 ->where('menu_id', $menuId)
                 ->where('created_at >=', $todayStart)
                 ->where('created_at <', $tomorrowStart)
-                ->orderBy('order_status', 'ASC')
+                ->orderBy('created_at', 'DESC')
                 ->orderBy('id', 'DESC')
+                ->limit(50)
+                ->get()
+                ->getResultArray();
+
+            $waiterCalls = $db->table('call_waiter')
+                ->select('table_no, created_at')
+                ->where('menu_id', $menuId)
+                ->where('created_at >=', $todayStart)
+                ->where('created_at <', $tomorrowStart)
+                ->orderBy('created_at', 'DESC')
                 ->limit(50)
                 ->get()
                 ->getResultArray();
@@ -205,6 +218,7 @@ class Cms extends BaseController
 
         return [
             'orders' => $orders,
+            'waiterCalls' => $waiterCalls,
             'orderCounts' => $orderCounts,
         ];
     }

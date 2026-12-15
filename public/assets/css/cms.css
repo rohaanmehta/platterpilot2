@@ -174,6 +174,12 @@ body.cms-page {
 .cms-kitchen-table td { vertical-align: middle; }
 .cms-kitchen-table td:first-child time { display: block; color: var(--cms-ink); font-size: 10px; }
 .cms-kitchen-order-ref { display: block; margin-top: 4px; color: var(--cms-muted); font-size: 9px; }
+.cms-kitchen-waiter-row td { color: #155e59; border-top: 1px solid #b6e0d9; border-bottom: 1px solid #b6e0d9; background: #e6f4f1; }
+.cms-kitchen-waiter-row td:first-child { border-left: 4px solid #0f766e; }
+.cms-kitchen-waiter-row td strong, .cms-kitchen-waiter-row td small { display: block; }
+.cms-kitchen-waiter-row td strong { color: #155e59; font-size: 11px; }
+.cms-kitchen-waiter-badge { display: inline-block; margin-right: 7px; padding: 3px 6px; border-radius: 3px; color: #fff; background: #0f766e; font-size: 8px; font-weight: 900; vertical-align: 1px; }
+.cms-kitchen-waiter-row td small { margin-top: 3px; color: #477772; font-size: 9px; }
 .cms-kitchen-items { display: grid; gap: 3px; margin: 7px 0 0; padding: 0; list-style: none; }
 .cms-kitchen-items li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; max-width: 220px; color: #53615a; font-size: 9px; line-height: 1.35; }
 .cms-kitchen-items li span { min-width: 0; overflow-wrap: anywhere; }

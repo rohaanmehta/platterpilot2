@@ -324,12 +324,25 @@ $initialCart = $initialCart ?? [];
     </footer>
 
     <?php if (!empty($categories)) { ?>
-        <button class="fixed-menu-button" id="menu-jump-button" type="button" aria-label="Open menu sections" aria-haspopup="dialog" aria-controls="menu-jump-dialog">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
-            </svg>
-            <span>Menu</span>
-        </button>
+        <div class="fixed-menu-actions">
+            <form class="fixed-waiter-form" action="<?= site_url((string) ($menu['id'] ?? 0) . '/call-waiter') ?>" method="post">
+                <?= csrf_field() ?>
+                <input type="hidden" name="table_no" value="<?= esc((string) ($tableNo ?? 0)) ?>">
+                <button class="fixed-waiter-button" type="submit" aria-label="Call a waiter">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <span class="waiter-button-label">Waiter</span>
+                    <span class="waiter-button-cooldown" hidden><i aria-hidden="true"></i><span class="waiter-countdown">2:00</span></span>
+                </button>
+            </form>
+            <button class="fixed-menu-button" id="menu-jump-button" type="button" aria-label="Open menu sections" aria-haspopup="dialog" aria-controls="menu-jump-dialog">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+                </svg>
+                <span>Menu</span>
+            </button>
+        </div>
 
         <dialog class="menu-jump-dialog" id="menu-jump-dialog" aria-labelledby="menu-jump-title">
             <div class="menu-jump-header">
@@ -371,7 +384,7 @@ $initialCart = $initialCart ?? [];
         <div class="cart-dialog-header">
             <div>
                 <!-- <p class="cart-dialog-eyebrow">YOUR ORDER</p> -->
-                <h2 id="cart-dialog-title">Your cart</h2>
+                <h2 id="cart-dialog-title">My cart</h2>
             </div>
             <button class="cart-dialog-close" type="button" aria-label="Close cart"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
@@ -390,8 +403,8 @@ $initialCart = $initialCart ?? [];
         <form class="cart-dialog-footer" action="<?= site_url((string) ($menu['id'] ?? 0) . '/orders') ?>" method="post">
             <?= csrf_field() ?>
             <div class="cart-checkout-fields">
-                <label>Name (Who do we call for? ) <input type="text" name="customer_name" maxlength="50" autocomplete="name" pattern="[^0-9]+" title="Enter a name without numbers (maximum 50 characters)" required></label>
-                <label>Mobile No (To maintain your order history for discounts) <input type="tel" name="customer_no" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" title="Enter exactly 10 digits" required></label>
+                <label><span>Name</span><input type="text" name="customer_name" maxlength="50" autocomplete="name" placeholder="" pattern="[^0-9]+" title="" required></label>
+                <label><span>Mobile number</span><input type="tel" name="customer_no" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="" pattern="[0-9]{10}" title="Enter exactly 10 digits" required></label>
             </div>
             <div class="cart-dialog-total" id="cart-dialog-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
             <button class="cart-place-order" type="submit" id="cart-place-order" disabled>Place order</button>
@@ -445,8 +458,14 @@ $initialCart = $initialCart ?? [];
         const searchInput = document.querySelector('#dishSearch');
         const cartCounts = [...document.querySelectorAll('.cart-count')];
         const toast = document.querySelector('.toast');
+        const waiterForm = document.querySelector('.fixed-waiter-form');
+        const waiterButton = waiterForm?.querySelector('button[type="submit"]');
+        const waiterLabel = waiterButton?.querySelector('.waiter-button-label');
+        const waiterCooldownDisplay = waiterButton?.querySelector('.waiter-button-cooldown');
+        const waiterCountdown = waiterButton?.querySelector('.waiter-countdown');
         const cartButton = document.querySelector('#cart-button');
         const cartDialog = document.querySelector('#cart-dialog');
+        let cartScrollPosition = 0;
         const cartItemsElement = document.querySelector('#cart-items');
         const cartEmptyElement = document.querySelector('#cart-empty');
         const cartTotalElement = document.querySelector('#cart-total');
@@ -463,6 +482,76 @@ $initialCart = $initialCart ?? [];
         customerNoInput?.addEventListener('input', () => {
             customerNoInput.value = customerNoInput.value.replace(/[^0-9]/g, '');
         });
+
+        let waiterCooldownEndsAt = 0;
+        let waiterCooldownTimer = null;
+        const updateWaiterCooldown = () => {
+            const remainingSeconds = Math.max(0, Math.ceil((waiterCooldownEndsAt - Date.now()) / 1000));
+            if (remainingSeconds === 0) {
+                window.clearInterval(waiterCooldownTimer);
+                waiterCooldownTimer = null;
+                waiterButton.disabled = false;
+                waiterLabel.hidden = false;
+                waiterCooldownDisplay.hidden = true;
+                waiterButton.setAttribute('aria-label', 'Call a waiter');
+                return;
+            }
+
+            const minutes = Math.floor(remainingSeconds / 60);
+            const seconds = String(remainingSeconds % 60).padStart(2, '0');
+            waiterCountdown.textContent = `${minutes}:${seconds}`;
+            waiterButton.setAttribute('aria-label', `Wait ${minutes}:${seconds} before calling again`);
+        };
+        const startWaiterCooldown = (seconds = 120) => {
+            if (!waiterButton || !waiterLabel || !waiterCooldownDisplay || !waiterCountdown) return;
+            waiterCooldownEndsAt = Date.now() + Math.max(1, Number(seconds) || 120) * 1000;
+            waiterButton.disabled = true;
+            waiterLabel.hidden = true;
+            waiterCooldownDisplay.hidden = false;
+            updateWaiterCooldown();
+            window.clearInterval(waiterCooldownTimer);
+            waiterCooldownTimer = window.setInterval(updateWaiterCooldown, 1000);
+        };
+
+        if (waiterButton) {
+            const initialWaiterCooldown = <?= (int) ($waiterCooldownSeconds ?? 0) ?>;
+            if (initialWaiterCooldown > 0) startWaiterCooldown(initialWaiterCooldown);
+        }
+
+        waiterForm?.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (!waiterButton || waiterButton.disabled) return;
+            startWaiterCooldown(120);
+            let result = null;
+
+            try {
+                const response = await fetch(waiterForm.action, {
+                    method: 'POST',
+                    body: new FormData(waiterForm),
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                });
+                result = await response.json();
+                if (response.status === 429 && result.retryAfter) startWaiterCooldown(result.retryAfter);
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Could not send the waiter request. Please try again.');
+                }
+
+                toast.textContent = result.message || 'Someone will assist you shortly!';
+                toast.classList.add('show');
+                window.setTimeout(() => toast.classList.remove('show'), 2500);
+
+                const csrfInput = waiterForm.querySelector('input[name^="csrf_"]');
+                if (csrfInput && result.csrfHash) csrfInput.value = result.csrfHash;
+            } catch (error) {
+                toast.textContent = error.message || 'Could not send the waiter request. Please try again.';
+                toast.classList.add('show');
+                window.setTimeout(() => toast.classList.remove('show'), 2500);
+            } finally {
+                const csrfInput = waiterForm.querySelector('input[name^="csrf_"]');
+                if (csrfInput && result && result.csrfHash) csrfInput.value = result.csrfHash;
+            }
+        });
+
         let cartItems = <?= json_encode(array_map(static fn ($item) => [
             'id' => (int) ($item['id'] ?? 0),
             'name' => (string) ($item['name'] ?? ''),
@@ -711,7 +800,17 @@ $initialCart = $initialCart ?? [];
 
         cartBackButton.addEventListener('click', () => cartDialog.close());
 
-        cartButton.addEventListener('click', () => cartDialog.showModal());
+        cartButton.addEventListener('click', () => {
+            cartScrollPosition = window.scrollY;
+            document.body.style.setProperty('--cart-scroll-position', `-${cartScrollPosition}px`);
+            document.body.classList.add('cart-scroll-locked');
+            cartDialog.showModal();
+        });
+        cartDialog.addEventListener('close', () => {
+            document.body.classList.remove('cart-scroll-locked');
+            document.body.style.removeProperty('--cart-scroll-position');
+            window.scrollTo(0, cartScrollPosition);
+        });
         cartDialog.querySelector('.cart-dialog-close')?.addEventListener('click', () => cartDialog.close());
         cartDialog.addEventListener('click', event => {
             if (event.target === cartDialog) cartDialog.close();

@@ -1,9 +1,25 @@
 <?php
 $orders = $orders ?? [];
+$waiterCalls = $waiterCalls ?? [];
 $menu = $menu ?? null;
 $orderCounts = $orderCounts ?? [];
 $statusLabels = [1 => 'Pending', 2 => 'Accepted', 3 => 'Rejected', 4 => 'Delivered'];
 $statusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected', 4 => 'is-delivered'];
+$timeline = [];
+foreach ($orders as $order) {
+    $timeline[] = ['type' => 'order', 'created_at' => $order['created_at'], 'order' => $order];
+}
+foreach ($waiterCalls as $waiterCall) {
+    $timeline[] = ['type' => 'waiter_call', 'created_at' => $waiterCall['created_at'], 'waiterCall' => $waiterCall];
+}
+usort($timeline, static function ($left, $right) {
+    $timeOrder = strcmp((string) $right['created_at'], (string) $left['created_at']);
+    if ($timeOrder !== 0) {
+        return $timeOrder;
+    }
+
+    return $left['type'] === 'waiter_call' ? -1 : 1;
+});
 ?>
 <?php if ($menu === null) { ?>
     <section class="cms-empty-state">
@@ -11,7 +27,7 @@ $statusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected', 4 
         <p>Kitchen orders will appear here after a menu is created.</p>
         <a class="cms-button cms-empty-cta" href="<?= site_url('cms/menu-settings') ?>">Create your menu</a>
     </section>
-<?php } elseif ($orders !== []) { ?>
+<?php } elseif ($timeline !== []) { ?>
     <section class="cms-panel cms-table-panel cms-kitchen-table-panel" aria-label="Customer orders">
         <div class="cms-table-scroll">
             <table class="cms-table cms-kitchen-table">
@@ -25,7 +41,20 @@ $statusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected', 4 
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($orders as $order) { ?>
+                    <?php foreach ($timeline as $entry) { ?>
+                        <?php if ($entry['type'] === 'waiter_call') { ?>
+                            <?php $waiterCall = $entry['waiterCall']; ?>
+                            <tr class="cms-kitchen-waiter-row">
+                                <td><time datetime="<?= esc(date(DATE_ATOM, strtotime($waiterCall['created_at']))) ?>"><?= esc(date('d M Y H:i', strtotime($waiterCall['created_at']))) ?></time></td>
+
+                                <td colspan="4"><strong><span class="cms-kitchen-waiter-badge">WAITER CALL</span></strong>
+                                    <?php if ($waiterCall['table_no'] != 0) { ?>
+                                        <small>Table No :<?= esc((string) $waiterCall['table_no']) ?> needs assistance</small><?php } ?>
+                                </td>
+                            </tr>
+                            <?php continue; ?>
+                        <?php } ?>
+                        <?php $order = $entry['order']; ?>
                         <?php
                         $orderStatus = (int) $order['order_status'];
                         ?>

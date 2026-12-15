@@ -1155,6 +1155,10 @@ body.home-page {
 }
 
 @media (max-width: 760px) {
+    .auth-dialog input {
+        font-size: 16px;
+    }
+
     .home-shell {
         width: min(520px, calc(100% - 36px));
     }

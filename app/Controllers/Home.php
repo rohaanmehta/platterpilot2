@@ -9,6 +9,9 @@ class Home extends BaseController
         $menu = null;
         $bestsellers = [];
         $categories = [];
+        $tableNo = filter_var($this->request->getGet('table_no'), FILTER_VALIDATE_INT);
+        $tableNo = $tableNo !== false && $tableNo >= 0 ? $tableNo : 0;
+        $waiterCooldownSeconds = 0;
 
         if ($id !== null) {
             $menu = db_connect()
@@ -68,12 +71,74 @@ class Home extends BaseController
         }
 
         $cart = $this->getCart((int) $menu['id']);
+        $waiterCooldowns = session()->get('waiter_call_cooldowns') ?? [];
+        $waiterCooldownKey = (int) $menu['id'] . ':' . $tableNo;
+        $waiterCooldownSeconds = max(0, (int) ($waiterCooldowns[$waiterCooldownKey] ?? 0) - time());
 
         return view('welcome_message', [
             'menu' => $menu,
             'bestsellers' => $bestsellers,
             'categories' => $categories,
             'initialCart' => $cart,
+            'tableNo' => $tableNo,
+            'waiterCooldownSeconds' => $waiterCooldownSeconds,
+        ]);
+    }
+
+    public function callWaiter($menuId)
+    {
+        $menuId = filter_var($menuId, FILTER_VALIDATE_INT);
+        $tableNo = filter_var($this->request->getPost('table_no'), FILTER_VALIDATE_INT);
+
+        if ($menuId === false) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menuExists = db_connect()->table('menus')
+            ->select('id')
+            ->where('id', $menuId)
+            ->get()
+            ->getRowArray();
+
+        if ($menuExists === null) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $tableNo = $tableNo !== false && $tableNo >= 0 ? $tableNo : 0;
+        $waiterCooldowns = session()->get('waiter_call_cooldowns') ?? [];
+        $waiterCooldownKey = (int) $menuId . ':' . $tableNo;
+        $retryAfter = max(0, (int) ($waiterCooldowns[$waiterCooldownKey] ?? 0) - time());
+        if ($retryAfter > 0) {
+            return $this->response->setStatusCode(429)->setJSON([
+                'success' => false,
+                'message' => 'Please wait before calling a waiter again.',
+                'retryAfter' => $retryAfter,
+                'csrfHash' => csrf_hash(),
+            ]);
+        }
+
+        $waiterCooldowns[$waiterCooldownKey] = time() + 120;
+        session()->set('waiter_call_cooldowns', $waiterCooldowns);
+
+        $inserted = db_connect()->table('call_waiter')->insert([
+            'menu_id' => (int) $menuId,
+            'table_no' => $tableNo,
+            'created_at' => date('Y-m-d H:i:s'),
+        ]);
+
+        if (!$inserted) {
+            return $this->response->setStatusCode(500)->setJSON([
+                'success' => false,
+                'message' => 'Could not send the waiter request. Please try again.',
+                'csrfHash' => csrf_hash(),
+            ]);
+        }
+
+        return $this->response->setJSON([
+            'success' => true,
+            'message' => 'Someone will assist you shortly!',
+            'retryAfter' => max(0, (int) ($waiterCooldowns[$waiterCooldownKey] ?? 0) - time()),
+            'csrfHash' => csrf_hash(),
         ]);
     }
 
