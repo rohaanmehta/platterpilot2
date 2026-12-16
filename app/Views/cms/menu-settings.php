@@ -36,6 +36,7 @@ $activePage = 'menu-settings';
         <input type="hidden" name="menu_id" value="<?= esc((string) ($selectedMenu['id'] ?? '')) ?>">
         <label class="cms-form-wide">Menu name<input name="menu_name" type="text" maxlength="100" value="<?= esc($selectedMenu['menu_name'] ?? '') ?>" required></label>
         <label class="cms-form-wide">Tagline<input name="tag_line" type="text" maxlength="255" value="<?= esc($selectedMenu['tag_line'] ?? '') ?>"></label>
+        <label class="cms-form-wide">Google review link<input name="google_review_url" type="url" maxlength="2048" value="<?= esc($selectedMenu['google_review_url'] ?? '') ?>" placeholder="https://g.page/r/.../review"><small>Customers rating 4 or 5 stars will be sent to this Google review page.</small></label>
 
         <label class="cms-form-wide">Menu logo<input name="menu_logo_file" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP. Maximum file size: 2 MB.</small></label>
         <?php if ($logoPreviewUrl !== '') { ?>

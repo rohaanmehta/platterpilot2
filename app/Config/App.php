@@ -16,8 +16,9 @@ class App extends BaseConfig
      *
      * E.g., http://example.com/
      */
-    public string $baseURL = 'http://localhost/platterpilot/';
-    // public string $baseURL = 'https://unpragmatic-brentley-nonanachronous.ngrok-free.dev/platterpilot/';
+
+    // public string $baseURL = 'http://localhost/platterpilot/';
+    public string $baseURL = 'https://unpragmatic-brentley-nonanachronous.ngrok-free.dev/platterpilot/';
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.

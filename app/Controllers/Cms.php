@@ -333,6 +333,108 @@ class Cms extends BaseController
         ]);
     }
 
+    public function reviews()
+    {
+        if (!$this->ensureAuthenticated()) {
+            return redirect()->to(site_url('/'));
+        }
+
+        $menuIds = array_column($this->ownedMenus(), 'id');
+        $timezone = new \DateTimeZone(config('App')->appTimezone);
+        $now = new \DateTimeImmutable('now', $timezone);
+        $today = $now->setTime(0, 0);
+        $range = $this->request->getGet('range');
+        $range = is_string($range) && in_array($range, ['last-year', 'today', 'week', 'month', 'year', 'custom'], true) ? $range : 'last-year';
+        $startInput = $this->request->getGet('start_date');
+        $endInput = $this->request->getGet('end_date');
+        $startInput = is_string($startInput) ? $startInput : '';
+        $endInput = is_string($endInput) ? $endInput : '';
+        $rangeStart = $now->modify('-1 year');
+        $rangeEnd = $now->modify('+1 second');
+        $rangeLabel = 'Last 1 year';
+        $filterError = '';
+
+        if ($range === 'today') {
+            $rangeStart = $today;
+            $rangeEnd = $today->modify('+1 day');
+            $rangeLabel = 'Today';
+        } elseif ($range === 'week') {
+            $rangeStart = $today->modify('monday this week');
+            $rangeEnd = $today->modify('+1 day');
+            $rangeLabel = 'This week';
+        } elseif ($range === 'month') {
+            $rangeStart = $today->modify('first day of this month');
+            $rangeEnd = $today->modify('+1 day');
+            $rangeLabel = 'This month';
+        } elseif ($range === 'year') {
+            $rangeStart = $today->setDate((int) $today->format('Y'), 1, 1);
+            $rangeEnd = $today->modify('+1 day');
+            $rangeLabel = 'This year';
+        } elseif ($range === 'custom') {
+            $customStart = \DateTimeImmutable::createFromFormat('!Y-m-d', $startInput, $timezone);
+            $customEnd = \DateTimeImmutable::createFromFormat('!Y-m-d', $endInput, $timezone);
+            $validCustomRange = $customStart !== false
+                && $customEnd !== false
+                && $customStart->format('Y-m-d') === $startInput
+                && $customEnd->format('Y-m-d') === $endInput
+                && $customStart <= $customEnd;
+
+            if ($validCustomRange) {
+                $rangeStart = $customStart;
+                $rangeEnd = $customEnd->modify('+1 day');
+                $rangeLabel = $customStart->format('M j, Y') . ' to ' . $customEnd->format('M j, Y');
+            } else {
+                $filterError = 'Enter a valid custom date range. Showing reviews from the last year until the dates are corrected.';
+            }
+        }
+
+        $reviews = [];
+
+        if ($menuIds !== []) {
+            $reviews = db_connect()->table('reviews r')
+                ->select('r.order_id, r.stars, r.description, o.created_at')
+                ->join('orders o', 'o.id = r.order_id', 'left')
+                ->whereIn('r.menu_id', $menuIds)
+                ->where('o.created_at >=', $rangeStart->format('Y-m-d H:i:s'))
+                ->where('o.created_at <', $rangeEnd->format('Y-m-d H:i:s'))
+                ->orderBy('o.created_at', 'DESC')
+                ->orderBy('r.order_id', 'DESC')
+                ->get()
+                ->getResultArray();
+
+            if ($reviews !== []) {
+                $db = db_connect();
+                $items = $db->table('orders_sub os')
+                    ->select('os.order_id, os.qty, os.price, p.product_name')
+                    ->join('products p', 'p.id = os.product_id')
+                    ->whereIn('os.order_id', array_column($reviews, 'order_id'))
+                    ->orderBy('os.order_id', 'ASC')
+                    ->orderBy('p.product_name', 'ASC')
+                    ->get()
+                    ->getResultArray();
+
+                $itemsByOrder = [];
+                foreach ($items as $item) {
+                    $itemsByOrder[$item['order_id']][] = $item;
+                }
+
+                foreach ($reviews as &$review) {
+                    $review['items'] = $itemsByOrder[$review['order_id']] ?? [];
+                }
+                unset($review);
+            }
+        }
+
+        return $this->render('reviews', [
+            'reviews' => $reviews,
+            'range' => $range,
+            'rangeLabel' => $rangeLabel,
+            'startDate' => $startInput,
+            'endDate' => $endInput,
+            'filterError' => $filterError,
+        ]);
+    }
+
     public function updateKitchenOrder($id)
     {
         if (!$this->ensureAuthenticated()) {
@@ -454,6 +556,7 @@ class Cms extends BaseController
         $menuName = $this->postString('menu_name');
         $tagLine = $this->postString('tag_line');
         $menuCurrency = $this->postString('menu_currency');
+        $googleReviewUrl = $this->postString('google_review_url');
         $isPureVeg = $this->request->getPost('is_pure_veg');
         $user = session()->get('auth_user');
         $existingMenu = $this->ownedMenus()[0] ?? null;
@@ -471,6 +574,19 @@ class Cms extends BaseController
 
         if ($menuCurrency !== 'INR') {
             return $this->backWithMessage('INR is the only available currency.', 'error', 'cms/menu-settings');
+        }
+
+        $googleReviewHost = strtolower((string) parse_url($googleReviewUrl, PHP_URL_HOST));
+        $isGoogleReviewHost = $googleReviewHost === 'google.com'
+            || str_ends_with($googleReviewHost, '.google.com')
+            || in_array($googleReviewHost, ['g.page', 'maps.app.goo.gl'], true);
+        if (
+            ($googleReviewUrl !== '' && (strlen($googleReviewUrl) > 2048
+                || filter_var($googleReviewUrl, FILTER_VALIDATE_URL) === false
+                || strtolower((string) parse_url($googleReviewUrl, PHP_URL_SCHEME)) !== 'https'
+                || !$isGoogleReviewHost))
+        ) {
+            return $this->backWithMessage('Enter a valid HTTPS Google review link.', 'error', 'cms/menu-settings');
         }
 
         if (!in_array($isPureVeg, ['0', '1'], true)) {
@@ -517,6 +633,7 @@ class Cms extends BaseController
             'menu_name' => $menuName,
             'tag_line' => $tagLine,
             'menu_logo' => $menuLogo,
+            'google_review_url' => $googleReviewUrl === '' ? null : $googleReviewUrl,
             'menu_currency' => $menuCurrency,
             'is_pure_veg' => (int) $isPureVeg,
             'updated_at' => date('Y-m-d H:i:s'),
@@ -968,7 +1085,7 @@ class Cms extends BaseController
         }
 
         return db_connect()->table('menus')
-            ->select('id, menu_name, tag_line, menu_logo, menu_currency, is_pure_veg, bestseller_active, banner_active, banner_desc_1, banner_desc_2, banner_desc_3, banner_desc_4, banner_img, call_to_waiter')
+            ->select('id, menu_name, tag_line, menu_logo, google_review_url, menu_currency, is_pure_veg, bestseller_active, banner_active, banner_desc_1, banner_desc_2, banner_desc_3, banner_desc_4, banner_img, call_to_waiter')
             ->where('userid', $user['id'])
             ->orderBy('id', 'ASC')
             ->get()
@@ -1001,6 +1118,7 @@ class Cms extends BaseController
             'qr-codes' => 'QR Codes',
             'kitchen' => 'Kitchen',
             'order-history' => 'Order History',
+            'reviews' => 'Reviews',
             'menu-settings' => 'Menu Settings',
             'products' => 'Products',
             'categories' => 'Categories',

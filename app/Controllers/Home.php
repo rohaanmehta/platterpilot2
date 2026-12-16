@@ -70,9 +70,10 @@ class Home extends BaseController
             // echo '<pre>';print_r($categories); echo '</pre>';  exit;
         }
 
-        $cart = $this->getCart((int) $menu['id']);
+        $cart = $this->getCart((int) ($menu['id'] ?? 0));
+        $recentOrders = $this->getRecentOrders((int) ($menu['id'] ?? 0));
         $waiterCooldowns = session()->get('waiter_call_cooldowns') ?? [];
-        $waiterCooldownKey = (int) $menu['id'] . ':' . $tableNo;
+        $waiterCooldownKey = (int) ($menu['id'] ?? 0) . ':' . $tableNo;
         $waiterCooldownSeconds = max(0, (int) ($waiterCooldowns[$waiterCooldownKey] ?? 0) - time());
 
         return view('welcome_message', [
@@ -80,6 +81,8 @@ class Home extends BaseController
             'bestsellers' => $bestsellers,
             'categories' => $categories,
             'initialCart' => $cart,
+            'recentOrders' => $recentOrders,
+            'reviewMessage' => session()->getFlashdata('review_message'),
             'tableNo' => $tableNo,
             'waiterCooldownSeconds' => $waiterCooldownSeconds,
         ]);
@@ -188,6 +191,50 @@ class Home extends BaseController
             'items' => $items,
         ];
         session()->set('platterpilot_cart', $cart);
+    }
+
+    private function getRecentOrders(?int $menuId = null): array
+    {
+        $orders = session()->get('platterpilot_order_history') ?? [];
+        if (!is_array($orders)) {
+            $orders = [];
+        }
+
+        $now = time();
+        $orders = array_values(array_filter($orders, static fn ($order) =>
+            is_array($order) && (int) ($order['expires_at'] ?? 0) > $now
+        ));
+        session()->set('platterpilot_order_history', $orders);
+
+        if ($menuId === null) {
+            return $orders;
+        }
+
+        $menuOrders = array_values(array_filter($orders, static fn ($order) =>
+            (int) ($order['menu_id'] ?? 0) === $menuId
+        ));
+
+        if ($menuOrders === []) {
+            return [];
+        }
+
+        $statusRows = db_connect()->table('orders')
+            ->select('id, order_status')
+            ->where('menu_id', $menuId)
+            ->whereIn('id', array_column($menuOrders, 'order_id'))
+            ->get()
+            ->getResultArray();
+        $statusesById = [];
+        foreach ($statusRows as $statusRow) {
+            $statusesById[(int) $statusRow['id']] = (int) $statusRow['order_status'];
+        }
+
+        foreach ($menuOrders as &$order) {
+            $order['order_status'] = $statusesById[(int) ($order['order_id'] ?? 0)] ?? (int) ($order['order_status'] ?? 0);
+        }
+        unset($order);
+
+        return $menuOrders;
     }
 
     public function addCartItem($menuId)
@@ -321,8 +368,121 @@ class Home extends BaseController
             return redirect()->back()->with('order_error', 'Could not place your order. Please try again.');
         }
 
+        $recentOrders = $this->getRecentOrders();
+        $menu = $db->table('menus')
+            ->select('menu_name')
+            ->where('id', (int) $menuId)
+            ->get()
+            ->getRowArray();
+        $recentOrders[] = [
+            'order_id' => (int) $orderId,
+            'menu_id' => (int) $menuId,
+            'menu_name' => (string) ($menu['menu_name'] ?? 'Menu'),
+            'created_at' => date('Y-m-d H:i:s'),
+            'expires_at' => time() + 86400,
+            'items' => array_map(static fn ($item) => [
+                'name' => (string) ($item['name'] ?? 'Item'),
+                'quantity' => (int) ($item['quantity'] ?? 0),
+                'price' => (float) ($item['price'] ?? 0),
+            ], $items),
+            'total' => array_sum(array_map(
+                static fn ($item) => (float) ($item['price'] ?? 0) * (int) ($item['quantity'] ?? 0),
+                $items
+            )),
+        ];
+        session()->set('platterpilot_order_history', $recentOrders);
         $this->setCart((int) $menuId, []);
         return redirect()->back()->with('order_success', 'Your order has been placed successfully.');
+    }
+
+    public function submitReview($menuId)
+    {
+        $menuId = filter_var($menuId, FILTER_VALIDATE_INT);
+        $orderId = filter_var($this->request->getPost('order_id'), FILTER_VALIDATE_INT);
+        $stars = filter_var($this->request->getPost('stars'), FILTER_VALIDATE_INT);
+        $description = trim((string) $this->request->getPost('description'));
+
+        if ($menuId === false || $menuId < 1 || $orderId === false || $orderId < 1 || $stars === false || $stars < 1 || $stars > 5) {
+            return redirect()->back()->with('review_message', 'Choose a star rating from 1 to 5.');
+        }
+
+        if (mb_strlen($description, 'UTF-8') > 2000) {
+            return redirect()->to(site_url((string) $menuId))->with('review_message', 'Your review must be 2,000 characters or fewer.');
+        }
+
+        $history = session()->get('platterpilot_order_history') ?? [];
+        if (!is_array($history)) {
+            $history = [];
+        }
+
+        $historyIndex = null;
+        foreach ($history as $index => $order) {
+            if (
+                is_array($order)
+                && (int) ($order['order_id'] ?? 0) === $orderId
+                && (int) ($order['menu_id'] ?? 0) === $menuId
+                && (int) ($order['expires_at'] ?? 0) > time()
+            ) {
+                $historyIndex = $index;
+                break;
+            }
+        }
+
+        if ($historyIndex === null || !empty($history[$historyIndex]['reviewed'])) {
+            return redirect()->to(site_url((string) $menuId))->with('review_message', 'This order is not available for review.');
+        }
+
+        $db = db_connect();
+        $order = $db->table('orders')
+            ->select('order_status')
+            ->where('id', $orderId)
+            ->where('menu_id', $menuId)
+            ->get()
+            ->getRowArray();
+        if ($order === null || (int) $order['order_status'] !== 4) {
+            return redirect()->to(site_url((string) $menuId))->with('review_message', 'You can review an order after it is delivered.');
+        }
+
+        if ($stars <= 3) {
+            $inserted = $db->table('reviews')->insert([
+                'order_id' => $orderId,
+                'stars' => $stars,
+                'menu_id' => $menuId,
+                'description' => $description === '' ? null : $description,
+            ]);
+
+            if (!$inserted) {
+                return redirect()->to(site_url((string) $menuId))->with('review_message', 'Your review could not be saved. Please try again.');
+            }
+
+            $history[$historyIndex]['reviewed'] = true;
+            session()->set('platterpilot_order_history', $history);
+
+            return redirect()->to(site_url((string) $menuId))->with('review_message', 'Thank you. Your feedback has been recorded.');
+        }
+
+        $menu = $db->table('menus')
+            ->select('google_review_url')
+            ->where('id', $menuId)
+            ->get()
+            ->getRowArray();
+        $googleReviewUrl = trim((string) ($menu['google_review_url'] ?? ''));
+        $googleHost = strtolower((string) parse_url($googleReviewUrl, PHP_URL_HOST));
+        $isGoogleHost = $googleHost === 'google.com'
+            || str_ends_with($googleHost, '.google.com')
+            || in_array($googleHost, ['g.page', 'maps.app.goo.gl'], true);
+        if (
+            filter_var($googleReviewUrl, FILTER_VALIDATE_URL) === false
+            || strtolower((string) parse_url($googleReviewUrl, PHP_URL_SCHEME)) !== 'https'
+            || !$isGoogleHost
+        ) {
+            return redirect()->to(site_url((string) $menuId))->with('review_message', 'This menu has not configured its Google review link yet.');
+        }
+
+        $history[$historyIndex]['reviewed'] = true;
+        session()->set('platterpilot_order_history', $history);
+
+        return redirect()->to($googleReviewUrl);
     }
 
     public function test()

@@ -1,6 +1,11 @@
 <?php
 $menu = $menu ?? [];
 $initialCart = $initialCart ?? [];
+$recentOrders = $recentOrders ?? [];
+// echo '<pre>';print_r($recentOrders);exit;
+$reviewMessage = $reviewMessage ?? '';
+$orderStatusLabels = [1 => 'Pending', 2 => 'Confirmed', 3 => 'Rejected', 4 => 'Delivered'];
+$orderStatusClasses = [1 => 'is-pending', 2 => 'is-confirmed', 3 => 'is-rejected', 4 => 'is-delivered'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -67,6 +72,10 @@ $initialCart = $initialCart ?? [];
                 </div>
             <?php } ?>
 
+            <button class="orders-tab" id="orders-button" type="button" aria-label="Your orders" title="Your orders" aria-haspopup="dialog" aria-controls="orders-dialog">
+                <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            </button>
+
             <button class="cart-button" id="cart-button" type="button" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cart-dialog">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="9" cy="20" r="1"></circle>
@@ -96,7 +105,7 @@ $initialCart = $initialCart ?? [];
                     <h1 id="menu-heading"><?= esc($menu['banner_desc_2'] ?? '') ?><br><em><?= esc($menu['banner_desc_3'] ?? '') ?></em></h1>
                     <p><?= esc($menu['banner_desc_4'] ?? '') ?></p>
                 </div>
-                <div class="hero-image" role="img" aria-label="<?= esc($menu['menu_name'] ?? 'Menu banner') ?>" <?php if ($bannerImageUrl !== '') { ?>style="background-image: linear-gradient(90deg, #2d2924 0, rgba(45, 41, 36, .12) 38%), url('<?= esc($bannerImageUrl) ?>')"<?php } ?>></div>
+                <div class="hero-image" role="img" aria-label="<?= esc($menu['menu_name'] ?? 'Menu banner') ?>" <?php if ($bannerImageUrl !== '') { ?>style="background-image: linear-gradient(90deg, #2d2924 0, rgba(45, 41, 36, .12) 38%), url('<?= esc($bannerImageUrl) ?>')" <?php } ?>></div>
             </section>
         <?php } ?>
 
@@ -128,10 +137,10 @@ $initialCart = $initialCart ?? [];
                     <?php foreach ($bestsellers as $item) { ?>
                         <?php $dietType = $isPureVegMenu ? 'veg' : ((int) $item['is_nonveg'] === 1 ? 'nonveg' : 'veg'); ?>
                         <?php
-                            $productImage = (string) ($item['product_image'] ?? '');
-                            $productImageUrl = $productImage === ''
-                                ? ''
-                                : (preg_match('#^https?://#i', $productImage) ? $productImage : base_url(ltrim($productImage, '/')));
+                        $productImage = (string) ($item['product_image'] ?? '');
+                        $productImageUrl = $productImage === ''
+                            ? ''
+                            : (preg_match('#^https?://#i', $productImage) ? $productImage : base_url(ltrim($productImage, '/')));
                         ?>
                         <article class="food-card" data-product-id="<?= esc((string) $item['id']) ?>" data-diet="<?= $dietType ?>" data-name="<?= esc(mb_strtolower($item['product_name'], 'UTF-8')) ?>" data-description="<?= esc($item['product_description'] ?? '') ?>" data-price="<?= esc((string) $item['product_price']) ?>" data-image="<?= esc($productImageUrl) ?>">
                             <div class="food-photo">
@@ -235,10 +244,10 @@ $initialCart = $initialCart ?? [];
                                 $dietType = $isPureVegMenu ? 'veg' : ((int) $product['is_nonveg'] === 1 ? 'nonveg' : 'veg');
                             ?>
                                 <?php
-                                    $productImage = (string) ($product['product_image'] ?? '');
-                                    $productImageUrl = $productImage === ''
-                                        ? ''
-                                        : (preg_match('#^https?://#i', $productImage) ? $productImage : base_url(ltrim($productImage, '/')));
+                                $productImage = (string) ($product['product_image'] ?? '');
+                                $productImageUrl = $productImage === ''
+                                    ? ''
+                                    : (preg_match('#^https?://#i', $productImage) ? $productImage : base_url(ltrim($productImage, '/')));
                                 ?>
                                 <div class="accordion-item" data-product-id="<?= esc((string) $product['id']) ?>" data-diet="<?= $dietType ?>" data-price="<?= esc((string) ($product['product_price'] ?? '')) ?>" data-description="<?= esc($description) ?>" data-image="<?= esc($productImageUrl) ?>">
                                     <div>
@@ -380,6 +389,76 @@ $initialCart = $initialCart ?? [];
         </div>
     </dialog>
 
+    <dialog class="orders-dialog" id="orders-dialog" aria-labelledby="orders-dialog-title">
+        <div class="orders-dialog-header">
+            <div>
+                <h2 id="orders-dialog-title">Order History</h2>
+                <p class="orders-dialog-subtitle">Your orders from last 24hrs.</p>
+            </div>
+            <button class="cart-dialog-close" type="button" aria-label="Close order history"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="orders-dialog-body">
+            <?php if ($recentOrders === []) { ?>
+                <p class="orders-empty">No orders in the last 24 hours.</p>
+            <?php } else { ?>
+                <ul class="recent-orders-list">
+                    <?php foreach (array_reverse($recentOrders) as $order) { ?>
+                        <li class="recent-order">
+                            <?php $orderStatus = (int) ($order['order_status'] ?? 0); ?>
+                            <div class="recent-order-heading" style="margin-bottom:8px;">
+                                <strong>Order #<?= esc((string) ($order['order_id'] ?? '')) ?></strong>
+                                <span class="recent-order-status <?= esc($orderStatusClasses[$orderStatus] ?? 'is-unknown') ?>"><?= esc($orderStatusLabels[$orderStatus] ?? 'Unknown') ?></span>
+                                <time datetime="<?= esc(date(DATE_ATOM, strtotime((string) ($order['created_at'] ?? 'now')))) ?>"><?= esc(date('d M, H:i', strtotime((string) ($order['created_at'] ?? 'now')))) ?></time>
+                            </div>
+                            <!-- <p class="recent-order-menu"><//?= esc((string) ($order['menu_name'] ?? 'Menu')) ?></p> -->
+                            <ul class="recent-order-items">
+                                <?php foreach (($order['items'] ?? []) as $item) { ?>
+                                    <li><span><?= esc((string) ($item['quantity'] ?? 0)) ?> × <?= esc((string) ($item['name'] ?? 'Item')) ?></span><strong>₹<?= esc(number_format((float) ($item['price'] ?? 0) * (int) ($item['quantity'] ?? 0), 2)) ?></strong></li>
+                                <?php } ?>
+                            </ul>
+                            <div class="recent-order-total"><span>Total</span><strong>₹<?= esc(number_format((float) ($order['total'] ?? 0), 2)) ?></strong></div>
+
+                            <?php if ($orderStatus === 4 && empty($order['reviewed'])) { ?>
+                                <div style="margin-top:8px;display:flex;justify-content:center;"><button class="review-order-button" type="button" data-review-order="<?= esc((string) ($order['order_id'] ?? '')) ?>"><small>Write a review</small></button></div>
+                            <?php } ?>
+                            <?php if ($orderStatus === 4 && isset($order['reviewed']) && $order['reviewed'] == 1) { ?>
+                                <div style="margin-top:8px;display:flex;justify-content:center;"><button class="review-order-button" type="button" data-review-order="<?= esc((string) ($order['order_id'] ?? '')) ?>"><small>Review already submitted</small></button></div>
+                            <?php } ?>
+
+                        </li>
+                    <?php } ?>
+                </ul>
+            <?php } ?>
+        </div>
+    </dialog>
+
+    <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-dialog-title">
+        <form class="review-dialog-form" action="<?= site_url((string) ($menu['id'] ?? 0) . '/reviews') ?>" method="post">
+            <?= csrf_field() ?>
+            <input id="review-order-id" type="hidden" name="order_id" value="">
+            <div class="review-dialog-heading">
+                <h2 id="review-dialog-title">Rate your order</h2>
+                <button class="cart-dialog-close" id="review-dialog-close" type="button" aria-label="Close review form"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <fieldset class="review-rating">
+                <legend>Your rating</legend>
+                <div class="review-stars">
+                    <?php for ($starValue = 1; $starValue <= 5; $starValue++) { ?>
+                        <span class="review-star">
+                            <input id="review-star-<?= $starValue ?>" type="radio" name="stars" value="<?= $starValue ?>" required>
+                            <label for="review-star-<?= $starValue ?>" data-star-value="<?= $starValue ?>" aria-label="<?= $starValue ?> <?= $starValue === 1 ? 'star' : 'stars' ?>" title="<?= $starValue ?> <?= $starValue === 1 ? 'star' : 'stars' ?>">★</label>
+                        </span>
+                    <?php } ?>
+                </div>
+            </fieldset>
+            <div class="review-description-fields" id="review-description-fields" hidden>
+                <label class="review-description-label" for="review-description">Comments <span>Optional</span></label>
+                <textarea id="review-description" name="description" maxlength="2000" rows="4" placeholder="Tell us about your experience"></textarea>
+            </div>
+            <button class="review-submit-button" type="submit">Continue</button>
+        </form>
+    </dialog>
+
     <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-dialog-title">
         <div class="cart-dialog-header">
             <div>
@@ -458,6 +537,12 @@ $initialCart = $initialCart ?? [];
         const searchInput = document.querySelector('#dishSearch');
         const cartCounts = [...document.querySelectorAll('.cart-count')];
         const toast = document.querySelector('.toast');
+        const reviewMessage = <?= json_encode((string) $reviewMessage, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        if (reviewMessage) {
+            toast.textContent = reviewMessage;
+            toast.classList.add('show');
+            window.setTimeout(() => toast.classList.remove('show'), 3000);
+        }
         const waiterForm = document.querySelector('.fixed-waiter-form');
         const waiterButton = waiterForm?.querySelector('button[type="submit"]');
         const waiterLabel = waiterButton?.querySelector('.waiter-button-label');
@@ -465,6 +550,13 @@ $initialCart = $initialCart ?? [];
         const waiterCountdown = waiterButton?.querySelector('.waiter-countdown');
         const cartButton = document.querySelector('#cart-button');
         const cartDialog = document.querySelector('#cart-dialog');
+        const ordersButton = document.querySelector('#orders-button');
+        const ordersDialog = document.querySelector('#orders-dialog');
+        const reviewDialog = document.querySelector('#review-dialog');
+        const reviewOrderId = document.querySelector('#review-order-id');
+        const reviewStarInputs = [...document.querySelectorAll('.review-star input')];
+        const reviewDescriptionFields = document.querySelector('#review-description-fields');
+        const reviewDescription = document.querySelector('#review-description');
         let cartScrollPosition = 0;
         const cartItemsElement = document.querySelector('#cart-items');
         const cartEmptyElement = document.querySelector('#cart-empty');
@@ -528,7 +620,9 @@ $initialCart = $initialCart ?? [];
                 const response = await fetch(waiterForm.action, {
                     method: 'POST',
                     body: new FormData(waiterForm),
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
                 });
                 result = await response.json();
                 if (response.status === 429 && result.retryAfter) startWaiterCooldown(result.retryAfter);
@@ -552,14 +646,14 @@ $initialCart = $initialCart ?? [];
             }
         });
 
-        let cartItems = <?= json_encode(array_map(static fn ($item) => [
-            'id' => (int) ($item['id'] ?? 0),
-            'name' => (string) ($item['name'] ?? ''),
-            'price' => (float) ($item['price'] ?? 0),
-            'quantity' => (int) ($item['quantity'] ?? 0),
-            'is_takeaway' => (int) ($item['is_takeaway'] ?? 0),
-            'image' => (string) ($item['image'] ?? ''),
-        ], $initialCart), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        let cartItems = <?= json_encode(array_map(static fn($item) => [
+                            'id' => (int) ($item['id'] ?? 0),
+                            'name' => (string) ($item['name'] ?? ''),
+                            'price' => (float) ($item['price'] ?? 0),
+                            'quantity' => (int) ($item['quantity'] ?? 0),
+                            'is_takeaway' => (int) ($item['is_takeaway'] ?? 0),
+                            'image' => (string) ($item['image'] ?? ''),
+                        ], $initialCart), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const cartMenuId = <?= (int) ($menu['id'] ?? 0) ?>;
         const csrfName = document.querySelector('#cart-dialog input[name^="csrf_"]')?.name;
         const csrfValue = document.querySelector('#cart-dialog input[name^="csrf_"]')?.value;
@@ -694,7 +788,9 @@ $initialCart = $initialCart ?? [];
                 const response = await fetch(`<?= site_url((string) ($menu['id'] ?? 0)) ?>/cart/update`, {
                     method: 'POST',
                     body,
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
                 });
                 const result = await response.json();
                 if (!response.ok || !result.success) throw new Error(result.message || 'Could not update cart.');
@@ -721,7 +817,14 @@ $initialCart = $initialCart ?? [];
                 existingItem.quantity = Math.min(10, existingItem.quantity + quantity);
                 if (image) existingItem.image = image;
             } else {
-                cartItems.push({ id: productId, name, price, quantity, is_takeaway: 0, image });
+                cartItems.push({
+                    id: productId,
+                    name,
+                    price,
+                    quantity,
+                    is_takeaway: 0,
+                    image
+                });
             }
             renderCart();
             if (productId) {
@@ -730,10 +833,12 @@ $initialCart = $initialCart ?? [];
                 body.append('quantity', String(quantity));
                 if (csrfName) body.append(csrfName, csrfValue);
                 fetch(`<?= site_url((string) ($menu['id'] ?? 0)) ?>/cart/add`, {
-                    method: 'POST',
-                    body,
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                })
+                        method: 'POST',
+                        body,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                    })
                     .then(response => response.json())
                     .then(result => {
                         if (!result.success || !Array.isArray(result.items)) return;
@@ -815,6 +920,33 @@ $initialCart = $initialCart ?? [];
         cartDialog.addEventListener('click', event => {
             if (event.target === cartDialog) cartDialog.close();
         });
+        ordersButton?.addEventListener('click', () => ordersDialog.showModal());
+        ordersDialog?.querySelector('.cart-dialog-close')?.addEventListener('click', () => ordersDialog.close());
+        ordersDialog?.addEventListener('click', event => {
+            if (event.target === ordersDialog) ordersDialog.close();
+        });
+        document.querySelectorAll('[data-review-order]').forEach(button => button.addEventListener('click', () => {
+            reviewOrderId.value = button.dataset.reviewOrder || '';
+            reviewStarInputs.forEach(input => {
+                input.checked = false;
+            });
+            reviewDescriptionFields.hidden = true;
+            reviewDescription.value = '';
+            document.querySelectorAll('.review-star label').forEach(label => label.classList.remove('is-active'));
+            reviewDialog.showModal();
+        }));
+        reviewStarInputs.forEach(input => input.addEventListener('change', () => {
+            const selectedStars = Number(input.value);
+            reviewDescriptionFields.hidden = selectedStars >= 3;
+            if (selectedStars >= 3) reviewDescription.value = '';
+            document.querySelectorAll('.review-star label').forEach(label => {
+                label.classList.toggle('is-active', Number(label.dataset.starValue) <= selectedStars);
+            });
+        }));
+        document.querySelector('#review-dialog-close')?.addEventListener('click', () => reviewDialog.close());
+        reviewDialog?.addEventListener('click', event => {
+            if (event.target === reviewDialog) reviewDialog.close();
+        });
         cartItemsElement.addEventListener('change', async event => {
             const checkbox = event.target.closest('[data-cart-takeaway]');
             if (!checkbox) return;
@@ -841,11 +973,11 @@ $initialCart = $initialCart ?? [];
             if (!item) return;
 
             const action = control.dataset.cartAction;
-            const nextQuantity = action === 'increase'
-                ? Math.min(10, item.quantity + 1)
-                : action === 'remove'
-                    ? 0
-                    : item.quantity - 1;
+            const nextQuantity = action === 'increase' ?
+                Math.min(10, item.quantity + 1) :
+                action === 'remove' ?
+                0 :
+                item.quantity - 1;
 
             control.disabled = true;
             const updated = await syncCartItem(item.id, nextQuantity);

@@ -18,6 +18,7 @@ $routes->get('cms/qr-codes', 'Cms::qrCodes');
 $routes->get('cms/kitchen', 'Cms::kitchen');
 $routes->get('cms/kitchen/updates', 'Cms::kitchenUpdates');
 $routes->get('cms/order-history', 'Cms::orderHistory');
+$routes->get('cms/reviews', 'Cms::reviews');
 $routes->post('cms/kitchen/orders/(:num)', 'Cms::updateKitchenOrder/$1', ['filter' => 'csrf']);
 $routes->post('cms/qr-codes/call-to-waiter', 'Cms::saveCallToWaiter', ['filter' => 'csrf']);
 $routes->get('cms/menu-settings', 'Cms::menuSettings');
@@ -34,6 +35,7 @@ $routes->post('(:num)/cart/add', 'Home::addCartItem/$1');
 $routes->post('(:num)/cart/update', 'Home::updateCartItem/$1');
 $routes->post('(:num)/call-waiter', 'Home::callWaiter/$1', ['filter' => 'csrf']);
 $routes->post('(:num)/orders', 'Home::placeOrder/$1', ['filter' => 'csrf']);
+$routes->post('(:num)/reviews', 'Home::submitReview/$1', ['filter' => 'csrf']);
 $routes->get('/(:any)', 'Home::index/$1');
 
 // $routes->get('(:num)',  'Home::index/$1');

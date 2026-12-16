@@ -31,6 +31,7 @@
 
             <a class="<?= ($activePage ?? '') === 'kitchen' ? 'is-active' : '' ?>" href="<?= site_url('cms/kitchen') ?>"><span aria-hidden="true">♨</span>Kitchen</a>
             <a class="<?= ($activePage ?? '') === 'order-history' ? 'is-active' : '' ?>" href="<?= site_url('cms/order-history') ?>"><span aria-hidden="true">◷</span>Order History</a>
+            <a class="<?= ($activePage ?? '') === 'reviews' ? 'is-active' : '' ?>" href="<?= site_url('cms/reviews') ?>"><span aria-hidden="true">★</span>Reviews</a>
         </nav>
 
         <div class="cms-sidebar-bottom">
